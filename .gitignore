@@ -29,4 +29,4 @@ typescript/dist/
 /integrations/zapier/build/
 # Remix example: originals of other advertisers stay local (the board loads them from AdSpendSpy's R2 copy).
 examples/remix-winning-ads/remixes/*/*/refs/
-examples/remix-winning-ads/remixes/*/*/out/compare-*
+examples/remix-winning-ads/remixes/**/compare-*
