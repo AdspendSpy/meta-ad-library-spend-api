@@ -1,0 +1,687 @@
+{
+  "schema": "adspendspy.remix-pack/v1",
+  "brand_slug": "acme-cashflow",
+  "kit_path": "../../../brand-kits/acme-cashflow/brand-kit.json",
+  "created_at": "2026-12-11T12:00:00Z",
+  "mode": "demo",
+  "generator": "openai",
+  "remixes": [
+    {
+      "original": {
+        "internal_ad_id": 19892,
+        "advertiser": "Alex Hormozi",
+        "format": "image",
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=1355328802688946",
+        "image_url": "https://pub-9386975130c84779921f8ea9548c431c.r2.dev/ad-thumbnails/6aa668e859e959.92997941_1789290728.jpg",
+        "video_url": null,
+        "hook": "We just opened Vantage",
+        "evidence": {
+          "estimated_spend_eur": 101472.35,
+          "x_advertiser_median": 18.7,
+          "spend_rank": 2,
+          "days_live": 17,
+          "evidence_level": "strong",
+          "signals_met": [
+            "top_decile",
+            "spend_outlier"
+          ],
+          "visual_tests": 1
+        }
+      },
+      "dna": {
+        "angle": "a personal note that names a problem the reader already knows and offers direct access to the person who fixes it",
+        "hook_pattern": "announcement with a time limit",
+        "awareness_stage": "problem",
+        "format": "letter static (text only)",
+        "layout": [
+          {
+            "zone": "top margin",
+            "area": "15%",
+            "content": "empty"
+          },
+          {
+            "zone": "opener",
+            "area": "20%",
+            "content": "3 lines, bold, centered"
+          },
+          {
+            "zone": "body 1",
+            "area": "20%",
+            "content": "3 lines, regular"
+          },
+          {
+            "zone": "body 2",
+            "area": "20%",
+            "content": "3 lines, regular"
+          },
+          {
+            "zone": "closer",
+            "area": "15%",
+            "content": "2 lines, bold"
+          },
+          {
+            "zone": "bottom margin",
+            "area": "10%",
+            "content": "empty"
+          }
+        ],
+        "text_hierarchy": [
+          {
+            "level": "opener (bold)",
+            "words": 24
+          },
+          {
+            "level": "body",
+            "words": 33
+          },
+          {
+            "level": "body",
+            "words": 36
+          },
+          {
+            "level": "closer (bold)",
+            "words": 12
+          }
+        ],
+        "palette_roles": [
+          {
+            "role": "background",
+            "hex": "#FFFFFF"
+          },
+          {
+            "role": "text",
+            "hex": "#1B1D2A"
+          }
+        ],
+        "typography": "geometric sans, bold opener and closer, regular body, centered, sentence case",
+        "subject": "none: only text on white",
+        "proof_device": "implied authority (the fixer has solved it many times)",
+        "offer_mechanic": "limited access window",
+        "cta": "Sign up",
+        "beats": []
+      },
+      "why_it_works": [
+        {
+          "point": "The advertiser bet the budget on it: the second-highest estimate of all its ads.",
+          "data": "spend_rank 2 of 3,266 · 18.7x advertiser median"
+        },
+        {
+          "point": "Fast winner: it reached that spend in 17 days, so the plain-text format did not need time to learn.",
+          "data": "days_live 17 · top_decile + spend_outlier"
+        },
+        {
+          "point": "A text-only card is a pattern break in a photo feed, and large plain type stays readable for the older audience Meta delivered it to.",
+          "data": "audience: 55-64 female 21.1%, 65+ female 13.4% (EU/UK reach)"
+        }
+      ],
+      "transfer_map": [
+        {
+          "element": "format",
+          "original": "text-only letter on white",
+          "ours": "text-only letter on warm cream #F7F4EC",
+          "action": "keep structure"
+        },
+        {
+          "element": "opener",
+          "original": "time-limited access to the founder",
+          "ours": "the late-paying client the reader already knows about",
+          "action": "replace"
+        },
+        {
+          "element": "scarcity",
+          "original": "door closes after a fixed period",
+          "ours": "[[PLACEHOLDER: a real deadline, only if Acme has one]]",
+          "action": "drop"
+        },
+        {
+          "element": "proof",
+          "original": "founder authority",
+          "ours": "90-day forecast + QuickBooks/Xero connection from the kit",
+          "action": "replace"
+        },
+        {
+          "element": "closer",
+          "original": "loss framing",
+          "ours": "the brand voice line about runway",
+          "action": "replace"
+        },
+        {
+          "element": "logo",
+          "original": "none",
+          "ours": "Acme logo small at the bottom",
+          "action": "replace"
+        }
+      ],
+      "variants": [
+        {
+          "id": "V1",
+          "variable": "closest structural transfer",
+          "aspect": "4:5",
+          "size": "1024x1280",
+          "on_image_text": [
+            "You already know which client pays late. You just don't know what it does to your cash over the next 90 days.",
+            "Acme Cashflow connects to QuickBooks or Xero and forecasts your cash 90 days ahead.",
+            "Book a free 20-minute cash-flow audit. We walk through your next 90 days with you, line by line.",
+            "Know your runway before your accountant does."
+          ],
+          "primary_text": "Late clients don't feel urgent until payroll week. Acme Cashflow forecasts your agency's cash 90 days ahead, so you see the gap while there is still time to act. Book a free 20-minute cash-flow audit.",
+          "headline": "See your cash 90 days ahead",
+          "cta": "Book now",
+          "claims_used": [
+            "forecasts your cash 90 days ahead",
+            "free 20-minute cash-flow audit"
+          ],
+          "prompt": {
+            "generator": "openai",
+            "model": "gpt-image-2.6-flare",
+            "quality": "high",
+            "text": "Use: Meta feed ad, 4:5, for Acme Cashflow (cash-flow forecasting for agencies). A letter-style static: only text, no photo.\nReference images: image 1 = the brand logo, place it small and centered in the bottom 8%, unchanged.\nScene: flat warm cream background #F7F4EC, generous margins, nothing else.\nLayout: top 15% empty; opener 20%; body paragraph 20%; body paragraph 20%; closer 15%; logo in the bottom 10%.\nText (render exactly, once each, centered, color #111827, no other text):\n  - Opener, bold, 3 lines: \"You already know which client pays late. You just don't know what it does to your cash over the next 90 days.\"\n  - Body, regular: \"Acme Cashflow connects to QuickBooks or Xero and forecasts your cash 90 days ahead.\"\n  - Body, regular: \"Book a free 20-minute cash-flow audit. We walk through your next 90 days with you, line by line.\"\n  - Closer, bold, 2 lines, the word \"runway\" in green #19C37D: \"Know your runway before your accountant does.\"\nStyle: geometric sans (Inter-like), extra bold for opener and closer, regular body, comfortable line height, looks like a calm personal note. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.\nConstraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.",
+            "reference_images": [
+              "assets/logo.png"
+            ]
+          },
+          "video_prompt": null,
+          "outputs": []
+        },
+        {
+          "id": "V2",
+          "variable": "new hook, same layout",
+          "aspect": "4:5",
+          "size": "1024x1280",
+          "on_image_text": [
+            "Payroll is next week. Here is how agency owners see it coming 90 days early.",
+            "Acme Cashflow reads your invoices and bills and forecasts your cash 90 days ahead.",
+            "Trusted by 1,200 agencies. Setup takes 2 minutes with QuickBooks or Xero.",
+            "Know your runway before your accountant does."
+          ],
+          "primary_text": "Most agency owners check the bank balance the week payroll is due. 1,200 agencies use Acme Cashflow to see it 90 days earlier. Connect QuickBooks or Xero in 2 minutes.",
+          "headline": "Your cash, 90 days ahead",
+          "cta": "Learn more",
+          "claims_used": [
+            "forecasts your cash 90 days ahead",
+            "trusted by 1,200 agencies",
+            "connects to QuickBooks and Xero in 2 minutes"
+          ],
+          "prompt": {
+            "generator": "openai",
+            "model": "gpt-image-2.6-flare",
+            "quality": "high",
+            "text": "Use: Meta feed ad, 4:5, for Acme Cashflow. A letter-style static: only text, no photo.\nReference images: image 1 = the brand logo, small and centered in the bottom 8%, unchanged.\nScene: flat warm cream background #F7F4EC, generous margins.\nLayout: top 15% empty; opener 20%; body 20%; body 20%; closer 15%; logo bottom 10%.\nText (render exactly, once each, centered, color #111827, no other text):\n  - Opener, bold: \"Payroll is next week. Here is how agency owners see it coming 90 days early.\"\n  - Body, regular: \"Acme Cashflow reads your invoices and bills and forecasts your cash 90 days ahead.\"\n  - Body, regular, \"1,200 agencies\" in bold: \"Trusted by 1,200 agencies. Setup takes 2 minutes with QuickBooks or Xero.\"\n  - Closer, bold, \"runway\" in green #19C37D: \"Know your runway before your accountant does.\"\nStyle: geometric sans (Inter-like), calm personal-note look. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.\nConstraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.",
+            "reference_images": [
+              "assets/logo.png"
+            ]
+          },
+          "video_prompt": null,
+          "outputs": []
+        },
+        {
+          "id": "V3",
+          "variable": "same hook, product visual instead of text-only",
+          "aspect": "4:5",
+          "size": "1024x1280",
+          "on_image_text": [
+            "You already know which client pays late.",
+            "See what it does to your cash, 90 days ahead.",
+            "Book a free 20-minute audit"
+          ],
+          "primary_text": "Acme Cashflow connects to QuickBooks or Xero and shows your agency's cash 90 days ahead. Book a free 20-minute cash-flow audit and see your next 90 days with us.",
+          "headline": "Free 20-minute cash-flow audit",
+          "cta": "Book now",
+          "claims_used": [
+            "forecasts your cash 90 days ahead",
+            "free 20-minute cash-flow audit"
+          ],
+          "prompt": {
+            "generator": "openai",
+            "model": "gpt-image-2.6-flare",
+            "quality": "high",
+            "text": "Use: Meta feed ad, 4:5, for Acme Cashflow.\nReference images: image 1 = the product (laptop showing the Acme Cashflow dashboard): keep the screen, layout, colors and numbers exactly; image 2 = the brand logo, small top left, unchanged.\nScene: warm cream studio surface #F7F4EC, soft daylight from the left, subtle shadow under the laptop, nothing else on the table.\nLayout: top 30% text; middle 55% the laptop from image 1, slightly angled; bottom 15% a pill-shaped label.\nText (render exactly, once each, no other text):\n  - Headline, top, extra bold, color #111827: \"You already know which client pays late.\"\n  - Subline below it, regular, color #0F2A3D, \"90 days\" in green #19C37D: \"See what it does to your cash, 90 days ahead.\"\n  - Pill bottom center, fill #0F2A3D, white bold text: \"Book a free 20-minute audit\"\nStyle: clean flat product photography, geometric sans (Inter-like). Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.\nConstraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.",
+            "reference_images": [
+              "assets/product-dashboard.png",
+              "assets/logo.png"
+            ]
+          },
+          "video_prompt": null,
+          "outputs": []
+        }
+      ]
+    },
+    {
+      "original": {
+        "internal_ad_id": 20679,
+        "advertiser": "Alex Hormozi",
+        "format": "image",
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=1525556599369588",
+        "image_url": "https://pub-9386975130c84779921f8ea9548c431c.r2.dev/ad-thumbnails/6ac5c55f0c1389.10790623_1791346015.jpg",
+        "video_url": null,
+        "hook": "We finally launched a marketing workshop",
+        "evidence": {
+          "estimated_spend_eur": 71662.89,
+          "x_advertiser_median": 13.2,
+          "spend_rank": 4,
+          "days_live": 70,
+          "evidence_level": "strong",
+          "signals_met": [
+            "top_decile",
+            "spend_outlier",
+            "long_runner",
+            "relaunched"
+          ],
+          "visual_tests": 12
+        }
+      },
+      "dna": {
+        "angle": "identity callout plus a personal invitation to an exclusive event",
+        "hook_pattern": "callout (names the buyer by revenue and by their constraint)",
+        "awareness_stage": "problem",
+        "format": "static with event title and highlight box",
+        "layout": [
+          {
+            "zone": "event title",
+            "area": "30%",
+            "content": "3 lines, condensed extra bold, white"
+          },
+          {
+            "zone": "callout box",
+            "area": "25%",
+            "content": "white rounded box, bold callout"
+          },
+          {
+            "zone": "invitation",
+            "area": "25%",
+            "content": "2 lines, white, key words bold"
+          },
+          {
+            "zone": "bottom",
+            "area": "20%",
+            "content": "empty gradient"
+          }
+        ],
+        "text_hierarchy": [
+          {
+            "level": "event title",
+            "words": 4
+          },
+          {
+            "level": "callout",
+            "words": 13
+          },
+          {
+            "level": "invitation",
+            "words": 11
+          }
+        ],
+        "palette_roles": [
+          {
+            "role": "background gradient",
+            "hex": "#0A2A8C"
+          },
+          {
+            "role": "title and invitation",
+            "hex": "#FFFFFF"
+          },
+          {
+            "role": "highlight box",
+            "hex": "#FFFFFF"
+          },
+          {
+            "role": "box text",
+            "hex": "#111111"
+          }
+        ],
+        "typography": "geometric sans, extra bold title, bold keywords inside regular sentences",
+        "subject": "none in the text variant; other visual tests add a founder photo",
+        "proof_device": "exclusivity (only owners above a revenue line are invited)",
+        "offer_mechanic": "invitation to a workshop",
+        "cta": "Learn more",
+        "beats": []
+      },
+      "why_it_works": [
+        {
+          "point": "The copy is the proven part: the advertiser kept the same copy and tested it with 12 different visuals.",
+          "data": "same_copy_variants 11 (visual_tests 12)"
+        },
+        {
+          "point": "It kept earning budget for 10 weeks and was relaunched under a second ad ID.",
+          "data": "days_live 70 · relaunched copies 2"
+        },
+        {
+          "point": "Budget share: far above the advertiser's typical ad.",
+          "data": "spend_rank 4 · 13.2x advertiser median"
+        }
+      ],
+      "transfer_map": [
+        {
+          "element": "callout",
+          "original": "owner above a revenue line whose constraint is marketing",
+          "ours": "owner of a 5 to 50 person agency whose constraint is late-paying clients",
+          "action": "keep structure"
+        },
+        {
+          "element": "event title",
+          "original": "city + year + workshop name",
+          "ours": "THE 90-DAY CASH AUDIT",
+          "action": "replace"
+        },
+        {
+          "element": "invitation",
+          "original": "invitation to an in-person workshop",
+          "ours": "invitation to a free 20-minute cash-flow audit",
+          "action": "replace"
+        },
+        {
+          "element": "palette",
+          "original": "royal blue gradient, white",
+          "ours": "navy #0F2A3D gradient, green #19C37D, cream box #F7F4EC",
+          "action": "replace"
+        },
+        {
+          "element": "visual test",
+          "original": "founder photos vs text-only",
+          "ours": "product dashboard vs text-only (no people in the kit)",
+          "action": "replace"
+        }
+      ],
+      "variants": [
+        {
+          "id": "V1",
+          "variable": "closest structural transfer",
+          "aspect": "4:5",
+          "size": "1024x1280",
+          "on_image_text": [
+            "THE 90-DAY CASH AUDIT",
+            "If you run an agency with 5 to 50 people and late payers decide your month…",
+            "We want to invite you to a free 20-minute cash-flow audit."
+          ],
+          "primary_text": "If late payments decide how your month goes, we would like to show you your next 90 days. Book a free 20-minute cash-flow audit with the Acme Cashflow team.",
+          "headline": "Free 20-minute cash-flow audit",
+          "cta": "Book now",
+          "claims_used": [
+            "free 20-minute cash-flow audit",
+            "forecasts your cash 90 days ahead"
+          ],
+          "prompt": {
+            "generator": "openai",
+            "model": "gpt-image-2.6-flare",
+            "quality": "high",
+            "text": "Use: Meta feed ad, 4:5, for Acme Cashflow.\nReference images: image 1 = the brand logo, small, bottom center, unchanged.\nScene: smooth vertical gradient from deep navy #0F2A3D at the top to a slightly lighter navy at the bottom, subtle soft glow behind the title.\nLayout: top 30% title; 25% rounded highlight box; 25% invitation; bottom 20% logo on the gradient.\nText (render exactly, once each, no other text):\n  - Title, 3 lines, condensed extra bold, white, \"90-DAY\" in green #19C37D: \"THE 90-DAY CASH AUDIT\"\n  - Highlight box, warm cream #F7F4EC rounded rectangle, bold text #111827: \"If you run an agency with 5 to 50 people and late payers decide your month…\"\n  - Invitation, white, \"free 20-minute cash-flow audit\" in bold: \"We want to invite you to a free 20-minute cash-flow audit.\"\nStyle: geometric sans (Inter-like), crisp vector look. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.\nConstraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.",
+            "reference_images": [
+              "assets/logo.png"
+            ]
+          },
+          "video_prompt": null,
+          "outputs": [],
+          "mock_background": "primary"
+        },
+        {
+          "id": "V2",
+          "variable": "new hook (outcome instead of identity callout), same layout",
+          "aspect": "4:5",
+          "size": "1024x1280",
+          "on_image_text": [
+            "THE 90-DAY CASH AUDIT",
+            "Hire your next person without checking the bank balance first.",
+            "Book a free 20-minute cash-flow audit with our team."
+          ],
+          "primary_text": "Hiring feels risky when you can't see past this month. Acme Cashflow forecasts your cash 90 days ahead. Start with a free 20-minute cash-flow audit.",
+          "headline": "Hire without the guesswork",
+          "cta": "Book now",
+          "claims_used": [
+            "free 20-minute cash-flow audit",
+            "forecasts your cash 90 days ahead"
+          ],
+          "prompt": {
+            "generator": "openai",
+            "model": "gpt-image-2.6-flare",
+            "quality": "high",
+            "text": "Use: Meta feed ad, 4:5, for Acme Cashflow.\nReference images: image 1 = the brand logo, small, bottom center, unchanged.\nScene: vertical gradient from deep navy #0F2A3D to a slightly lighter navy, soft glow behind the title.\nLayout: top 30% title; 25% highlight box; 25% invitation; bottom 20% logo.\nText (render exactly, once each, no other text):\n  - Title, condensed extra bold, white, \"90-DAY\" in green #19C37D: \"THE 90-DAY CASH AUDIT\"\n  - Highlight box, cream #F7F4EC, bold #111827: \"Hire your next person without checking the bank balance first.\"\n  - Invitation, white: \"Book a free 20-minute cash-flow audit with our team.\"\nStyle: geometric sans (Inter-like), crisp vector look. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.\nConstraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.",
+            "reference_images": [
+              "assets/logo.png"
+            ]
+          },
+          "video_prompt": null,
+          "outputs": [],
+          "mock_background": "primary"
+        },
+        {
+          "id": "V3",
+          "variable": "same hook, product visual (mirrors the advertiser's visual test)",
+          "aspect": "4:5",
+          "size": "1024x1280",
+          "on_image_text": [
+            "If you run an agency with 5 to 50 people and late payers decide your month…",
+            "See your next 90 days in a free 20-minute audit."
+          ],
+          "primary_text": "Acme Cashflow connects to QuickBooks or Xero and forecasts your agency's cash 90 days ahead. Book a free 20-minute cash-flow audit.",
+          "headline": "See your next 90 days",
+          "cta": "Book now",
+          "claims_used": [
+            "forecasts your cash 90 days ahead",
+            "free 20-minute cash-flow audit"
+          ],
+          "prompt": {
+            "generator": "openai",
+            "model": "gpt-image-2.6-flare",
+            "quality": "high",
+            "text": "Use: Meta feed ad, 4:5, for Acme Cashflow.\nReference images: image 1 = the product (laptop with the Acme Cashflow dashboard), keep screen content, colors and numbers exactly; image 2 = the brand logo, small top left, unchanged.\nScene: deep navy #0F2A3D backdrop with a soft spotlight; the laptop from image 1 stands on a warm cream #F7F4EC surface in the lower half.\nLayout: top 35% highlight box with the callout; middle-to-bottom 50% the laptop; bottom 15% one line of text.\nText (render exactly, once each, no other text):\n  - Highlight box, cream #F7F4EC rounded rectangle, bold #111827: \"If you run an agency with 5 to 50 people and late payers decide your month…\"\n  - Bottom line, white, \"90 days\" in green #19C37D: \"See your next 90 days in a free 20-minute audit.\"\nStyle: premium product photography, geometric sans (Inter-like). Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.\nConstraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.",
+            "reference_images": [
+              "assets/product-dashboard.png",
+              "assets/logo.png"
+            ]
+          },
+          "video_prompt": null,
+          "outputs": [],
+          "mock_background": "primary"
+        }
+      ]
+    },
+    {
+      "original": {
+        "internal_ad_id": 27005,
+        "advertiser": "Alex Hormozi",
+        "format": "image",
+        "ad_library_url": "https://www.facebook.com/ads/library/?id=2117277349193857",
+        "image_url": "https://pub-9386975130c84779921f8ea9548c431c.r2.dev/ad-thumbnails/6ac5c88f8dc305.86960603_1791346831.jpg",
+        "video_url": null,
+        "hook": "Business Owners – real quick – can I get your email?",
+        "evidence": {
+          "estimated_spend_eur": 68405.48,
+          "x_advertiser_median": 12.6,
+          "spend_rank": 17,
+          "days_live": 63,
+          "evidence_level": "strong",
+          "signals_met": [
+            "top_decile",
+            "spend_outlier",
+            "long_runner"
+          ],
+          "visual_tests": 8
+        }
+      },
+      "dna": {
+        "angle": "a free, valuable resource from an authority, framed as news",
+        "hook_pattern": "news headline caption (\"founder launched …\")",
+        "awareness_stage": "solution",
+        "format": "static: product mockup + person + bottom caption",
+        "layout": [
+          {
+            "zone": "visual",
+            "area": "65%",
+            "content": "resource mockup left 60%, person right 40%"
+          },
+          {
+            "zone": "caption",
+            "area": "35%",
+            "content": "4 lines, condensed extra bold uppercase, white on dark fade"
+          }
+        ],
+        "text_hierarchy": [
+          {
+            "level": "mockup title",
+            "words": 4
+          },
+          {
+            "level": "caption",
+            "words": 17
+          }
+        ],
+        "palette_roles": [
+          {
+            "role": "caption background",
+            "hex": "#000000"
+          },
+          {
+            "role": "caption text",
+            "hex": "#FFFFFF"
+          },
+          {
+            "role": "mockup",
+            "hex": "#1F1B4D"
+          },
+          {
+            "role": "accent",
+            "hex": "#7B5CFF"
+          }
+        ],
+        "typography": "condensed extra bold uppercase caption (news/meme style)",
+        "subject": "resource mockup next to the founder, waist-up, looking at camera",
+        "proof_device": "big number + authority",
+        "offer_mechanic": "free download, then an upsell to a workshop",
+        "cta": "See details",
+        "beats": []
+      },
+      "why_it_works": [
+        {
+          "point": "News-style caption reads like content, not an ad: it ran for 9 weeks.",
+          "data": "days_live 63 · long_runner"
+        },
+        {
+          "point": "The copy was the constant across 8 visuals: the free-resource offer is what earned the budget.",
+          "data": "same_copy_variants 7 (visual_tests 8)"
+        },
+        {
+          "point": "Budget share far above the advertiser's median.",
+          "data": "12.6x advertiser median · top_decile"
+        }
+      ],
+      "transfer_map": [
+        {
+          "element": "caption",
+          "original": "news headline about a founder's launch with a big number",
+          "ours": "news headline about agencies using the 90-day forecast, with the proven 1,200 number",
+          "action": "keep structure"
+        },
+        {
+          "element": "mockup",
+          "original": "ebook cover",
+          "ours": "the Acme Cashflow dashboard on a laptop (kit image 1)",
+          "action": "replace"
+        },
+        {
+          "element": "person",
+          "original": "founder photo",
+          "ours": "none (people not allowed in the kit)",
+          "action": "drop"
+        },
+        {
+          "element": "offer",
+          "original": "free download",
+          "ours": "free 20-minute cash-flow audit",
+          "action": "replace"
+        }
+      ],
+      "variants": [
+        {
+          "id": "V1",
+          "variable": "closest structural transfer",
+          "aspect": "4:5",
+          "size": "1024x1280",
+          "on_image_text": [
+            "1,200 AGENCIES NOW SEE THEIR CASH 90 DAYS AHEAD"
+          ],
+          "primary_text": "Agency owners: see the next 90 days of cash before payroll week. Acme Cashflow connects to QuickBooks or Xero in 2 minutes. Book a free 20-minute cash-flow audit.",
+          "headline": "Free 20-minute cash-flow audit",
+          "cta": "Learn more",
+          "claims_used": [
+            "trusted by 1,200 agencies",
+            "forecasts your cash 90 days ahead",
+            "connects to QuickBooks and Xero in 2 minutes",
+            "free 20-minute cash-flow audit"
+          ],
+          "prompt": {
+            "generator": "openai",
+            "model": "gpt-image-2.6-flare",
+            "quality": "high",
+            "text": "Use: Meta feed ad, 4:5, for Acme Cashflow, news-style caption format.\nReference images: image 1 = the product (laptop with the Acme Cashflow dashboard), keep screen content, colors and numbers exactly; image 2 = the brand logo, small top right, unchanged.\nScene: warm cream #F7F4EC studio backdrop, the laptop from image 1 large and slightly angled, soft daylight.\nLayout: top 65% the laptop; bottom 35% a solid deep navy #0F2A3D band with the caption.\nText (render exactly, once, no other text):\n  - Caption in the bottom band, 3 lines, condensed extra bold uppercase, white, \"1,200 AGENCIES\" in green #19C37D: \"1,200 AGENCIES NOW SEE THEIR CASH 90 DAYS AHEAD\"\nStyle: bold news-headline look, high contrast, geometric condensed sans. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.\nConstraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.",
+            "reference_images": [
+              "assets/product-dashboard.png",
+              "assets/logo.png"
+            ]
+          },
+          "video_prompt": null,
+          "outputs": []
+        },
+        {
+          "id": "V2",
+          "variable": "new hook (setup speed instead of adoption)",
+          "aspect": "4:5",
+          "size": "1024x1280",
+          "on_image_text": [
+            "THE CASH-FLOW TOOL AGENCIES SET UP IN 2 MINUTES"
+          ],
+          "primary_text": "Connect QuickBooks or Xero in 2 minutes and see your agency's cash 90 days ahead. Book a free 20-minute cash-flow audit to walk through it with us.",
+          "headline": "Set up in 2 minutes",
+          "cta": "Learn more",
+          "claims_used": [
+            "connects to QuickBooks and Xero in 2 minutes",
+            "forecasts your cash 90 days ahead",
+            "free 20-minute cash-flow audit"
+          ],
+          "prompt": {
+            "generator": "openai",
+            "model": "gpt-image-2.6-flare",
+            "quality": "high",
+            "text": "Use: Meta feed ad, 4:5, for Acme Cashflow, news-style caption format.\nReference images: image 1 = the product (laptop with the Acme Cashflow dashboard), keep the screen exactly; image 2 = the brand logo, small top right, unchanged.\nScene: warm cream #F7F4EC backdrop, laptop large and slightly angled.\nLayout: top 65% laptop; bottom 35% solid deep navy #0F2A3D band.\nText (render exactly, once, no other text):\n  - Caption, 3 lines, condensed extra bold uppercase, white, \"2 MINUTES\" in green #19C37D: \"THE CASH-FLOW TOOL AGENCIES SET UP IN 2 MINUTES\"\nStyle: bold news-headline look, geometric condensed sans. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.\nConstraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.",
+            "reference_images": [
+              "assets/product-dashboard.png",
+              "assets/logo.png"
+            ]
+          },
+          "video_prompt": null,
+          "outputs": []
+        },
+        {
+          "id": "V3",
+          "variable": "same hook, new format (9:16 Reels video)",
+          "aspect": "9:16",
+          "size": "1008x1792",
+          "on_image_text": [
+            "1,200 AGENCIES NOW SEE THEIR CASH 90 DAYS AHEAD"
+          ],
+          "primary_text": "Agency owners: see the next 90 days of cash before payroll week. Book a free 20-minute cash-flow audit.",
+          "headline": "See your cash 90 days ahead",
+          "cta": "Learn more",
+          "claims_used": [
+            "trusted by 1,200 agencies",
+            "forecasts your cash 90 days ahead",
+            "free 20-minute cash-flow audit"
+          ],
+          "prompt": {
+            "generator": "openai",
+            "model": "gpt-image-2.6-flare",
+            "quality": "high",
+            "text": "Use: start frame for a 9:16 Reels ad for Acme Cashflow, news-style caption.\nReference images: image 1 = the product (laptop with the Acme Cashflow dashboard), keep the screen exactly; image 2 = the brand logo, small top center, unchanged.\nScene: warm cream #F7F4EC backdrop, the laptop centered in the middle 50%, soft daylight.\nLayout: keep the top 14% and bottom 20% free of text (Reels UI); caption band in deep navy #0F2A3D from 60% to 78% of the height.\nText (render exactly, once, no other text):\n  - Caption, condensed extra bold uppercase, white, \"1,200 AGENCIES\" in green #19C37D: \"1,200 AGENCIES NOW SEE THEIR CASH 90 DAYS AHEAD\"\nStyle: bold news-headline look. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.\nConstraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.",
+            "reference_images": [
+              "assets/product-dashboard.png",
+              "assets/logo.png"
+            ]
+          },
+          "video_prompt": {
+            "text": "Format: 9:16 vertical, 12s, clean product motion, no people.\nReference: image 1 = product (keep the dashboard exactly), image 2 = start frame (the approved V3 still).\nBeat 1 (0-2s) HOOK: start frame, slow push-in on the laptop; the caption band slides up. On-screen text (added in the edit): \"1,200 AGENCIES NOW SEE THEIR CASH 90 DAYS AHEAD\".\nBeat 2 (2-6s) PROOF: macro shot along the green forecast line on the screen, camera glides left to right. On-screen text: \"Your cash, 90 days ahead\".\nBeat 3 (6-9s) EASE: cut to the dashboard header, gentle parallax. On-screen text: \"QuickBooks or Xero, connected in 2 minutes\".\nBeat 4 (9-12s) CTA: pull back to the full laptop on cream #F7F4EC, Acme logo appears top center. On-screen text: \"Free 20-minute cash-flow audit\".\nLook: warm cream #F7F4EC, navy #0F2A3D, one green accent #19C37D, soft daylight, calm. Audio: light, confident instrumental, no voice.\nConstraints: no people, no logos except the brand logo, dashboard numbers unchanged, text added in the edit."
+          },
+          "outputs": []
+        }
+      ]
+    }
+  ]
+}

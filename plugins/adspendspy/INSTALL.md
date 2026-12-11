@@ -9,7 +9,7 @@ manifest:
 | `plugins/adspendspy/.claude-plugin/plugin.json` + `.mcp.json` | Claude Code plugin + MCP servers |
 | `.agents/plugins/marketplace.json` (repo root) | Codex marketplace |
 | `plugins/adspendspy/.codex-plugin/plugin.json` + `.codex-mcp.json` | Codex plugin + MCP servers |
-| `plugins/adspendspy/skills/rebuild-landing-page/`, `plugins/adspendspy/skills/meta-ad-library-skill/` | Skills, shared by both |
+| `plugins/adspendspy/skills/remix-winning-ads/`, `plugins/adspendspy/skills/rebuild-landing-page/`, `plugins/adspendspy/skills/meta-ad-library-skill/` | Skills, shared by both |
 | `skills.sh.json` (repo root) | `npx skills add` / skills.sh |
 
 ## 1. API key (Codex only)
@@ -79,8 +79,8 @@ Verified facts and their sources (checked 2026-10-05, Codex CLI 0.160.0):
 - **MCP prompts** — the Codex MCP documentation describes tools and the server `instructions`
   field only ("Codex reads the MCP `instructions` field returned during initialization and uses it
   as server-wide guidance alongside the server's tools"); it does not document showing MCP
-  prompts. In Codex, use the bundled `rebuild-landing-page` skill instead — it covers the same
-  workflow. Source: https://developers.openai.com/codex/mcp
+  prompts. In Codex, use the bundled `remix-winning-ads` and `rebuild-landing-page` skills instead —
+  they cover the same workflows. Source: https://developers.openai.com/codex/mcp
 
 ## 4. claude.ai (skill only)
 
@@ -88,6 +88,6 @@ Verified facts and their sources (checked 2026-10-05, Codex CLI 0.160.0):
 node scripts/package-skill.mjs
 ```
 
-This writes `dist/rebuild-landing-page.zip` with the skill folder at the top level. Upload it on
+This writes `dist/rebuild-landing-page.zip` and `dist/remix-winning-ads.zip`, each with the skill folder at the top level. Upload it on
 claude.ai under Settings → Capabilities → Skills. Connect the MCP server separately as a custom
 connector (`https://www.adspendspy.com/mcp-demo` works without a key).

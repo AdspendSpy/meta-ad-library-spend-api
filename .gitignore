@@ -8,6 +8,7 @@ dist/
 !/dist/
 /dist/*
 !/dist/rebuild-landing-page.zip
+!/dist/remix-winning-ads.zip
 .venv/
 venv/
 

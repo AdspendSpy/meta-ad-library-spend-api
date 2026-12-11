@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "errors": 0,
+  "warnings": 3,
+  "kit": "acme-cashflow",
+  "pack_errors": [],
+  "variants": [
+    {
+      "remix": 0,
+      "id": "V1",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "63 words on the image: fine for a letter-style static, check legibility at phone size"
+      ],
+      "placeholders": 0
+    },
+    {
+      "remix": 0,
+      "id": "V2",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "49 words on the image: fine for a letter-style static, check legibility at phone size"
+      ],
+      "placeholders": 0
+    },
+    {
+      "remix": 0,
+      "id": "V3",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "placeholders": 0
+    },
+    {
+      "remix": 1,
+      "id": "V1",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "34 words on the image: fine for a letter-style static, check legibility at phone size"
+      ],
+      "placeholders": 0
+    },
+    {
+      "remix": 1,
+      "id": "V2",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "placeholders": 0
+    },
+    {
+      "remix": 1,
+      "id": "V3",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "placeholders": 0
+    },
+    {
+      "remix": 2,
+      "id": "V1",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "placeholders": 0
+    },
+    {
+      "remix": 2,
+      "id": "V2",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "placeholders": 0
+    },
+    {
+      "remix": 2,
+      "id": "V3",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "placeholders": 0
+    }
+  ],
+  "pack": "/Users/daviddeutsch/Web/competitor-ad-spend-api/examples/remix-winning-ads/remixes/acme-cashflow/2026-12-11-alex-hormozi/remix-pack.json",
+  "checked_at": "2026-12-11T19:29:16.955Z"
+}

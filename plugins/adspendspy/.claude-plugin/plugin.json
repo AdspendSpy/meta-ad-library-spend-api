@@ -1,7 +1,7 @@
 {
   "name": "adspendspy",
-  "version": "1.2.0",
-  "description": "Research Meta ads and estimated ad spend with AdSpendSpy, and rebuild top-spending landing pages for your own offer.",
+  "version": "1.3.0",
+  "description": "Research Meta ads and estimated ad spend with AdSpendSpy, remix winning ads into on-brand creatives for your product, and rebuild top-spending landing pages for your own offer.",
   "author": {
     "name": "AdSpendSpy",
     "url": "https://www.adspendspy.com"
@@ -9,6 +9,17 @@
   "homepage": "https://www.adspendspy.com/api-docs#skill",
   "repository": "https://github.com/adspendspy/meta-ad-library-spend-api",
   "license": "MIT",
-  "keywords": ["meta ads", "facebook ads", "ad library", "ad spend", "landing page", "mcp"],
+  "keywords": [
+    "meta ads",
+    "facebook ads",
+    "ad library",
+    "ad spend",
+    "landing page",
+    "mcp",
+    "ad creatives",
+    "brand kit",
+    "higgsfield",
+    "image generation"
+  ],
   "mcpServers": "./.mcp.json"
 }

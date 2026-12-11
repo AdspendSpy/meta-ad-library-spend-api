@@ -55,8 +55,9 @@ console.log(`${stats.totalSpend} estimated spend across ${stats.adCount} ads`);
 ## Claude Code & Codex plugin
 
 The AdSpendSpy plugin connects Claude Code and Codex to the AdSpendSpy MCP server (tracked
-advertisers, ads, estimated spend, top landing pages) and ships two skills: `meta-ad-library-skill` (Meta Ad Library lookups with estimated spend) and
-`rebuild-landing-page`.
+advertisers, ads, estimated spend, top landing pages) and ships three skills: `meta-ad-library-skill` (Meta Ad Library lookups with estimated spend),
+`remix-winning-ads` (turns a competitor's winning ads into on-brand creatives and prompts for OpenAI,
+Higgsfield or copy and paste, one brand kit per brand) and `rebuild-landing-page`.
 Details, Codex install and the API key setup: [`plugins/adspendspy/README.md`](plugins/adspendspy/README.md).
 
 ```text

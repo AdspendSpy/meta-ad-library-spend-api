@@ -9,8 +9,9 @@ and rebuild the landing pages that get the most ad spend for your own offer.
 |---|---|
 | **MCP server `adspendspy`** | Your account: `https://www.adspendspy.com/mcp`. Claude Code signs in with your AdSpendSpy login (OAuth); Codex uses your API key in the `X-API-Key` header |
 | **MCP server `adspendspy-demo`** | Public demo without a key: `https://www.adspendspy.com/mcp-demo`, covers Alex Hormozi only (page_id `116482854782233`) |
-| **MCP prompts** | `rebuild_landing_page` and `landing_page_teardown`. Fetching a prompt never consumes API quota |
+| **MCP prompts** | `remix_winning_ads`, `brand_kit_interview`, `rebuild_landing_page` and `landing_page_teardown`. Fetching a prompt never consumes API quota |
 | **Skill `meta-ad-library-skill`** | Looks up advertisers, their Facebook and Instagram ads and estimated spend; tells the agent which tool answers which question and how to read the numbers |
+| **Skill `remix-winning-ads`** | Pulls a competitor's winning statics, videos and carousels with evidence (spend rank, × median, days live, relaunches, visual tests), explains why each works, and writes 3 on-brand test variants per ad from your brand kit, with prompts for the OpenAI image API, the Higgsfield MCP (images and video) or copy and paste. Lints every prompt and renders an HTML remix board. One brand kit per brand |
 | **Skill `rebuild-landing-page`** | Picks a top-spending landing page, maps its structure and layout, and rebuilds it for your own offer with original copy. Teardown-only mode analyses without building |
 
 ### MCP tools
@@ -23,6 +24,7 @@ and rebuild the landing pages that get the most ad spend for your own offer.
 | `track_brand` | Track a known advertiser (`page_id` + `brand_name`); uses one of your account's tracking slots |
 | `list_brand_ads` | Creatives of one tracked advertiser, paginated |
 | `get_ad_details` | One ad by its internal ID, including demographics |
+| `get_winning_creatives` | An advertiser's top statics, videos or carousels by estimated spend, with media, hook, labels, relaunches, same-copy visual tests, audience and evidence: the input for remixes |
 | `get_top_ads_stats` | Estimated spend (EUR) by media type, run duration, CTA, hook and headline |
 | `get_top_landingpages_stats` | Landing pages ranked by estimated spend, with screenshot URL when stored |
 | `get_ad_lists` | Your saved lists (swipe files) |
@@ -50,8 +52,11 @@ codex plugin marketplace add adspendspy/meta-ad-library-spend-api
 codex plugin add adspendspy@adspendspy
 ```
 
-**claude.ai** (skill only): upload `dist/rebuild-landing-page.zip` under Settings → Capabilities →
-Skills. Build the ZIP with `node scripts/package-skill.mjs`.
+**claude.ai** (skills only): upload `dist/remix-winning-ads.zip` and `dist/rebuild-landing-page.zip`
+under Settings → Capabilities → Skills. Build the ZIPs with `node scripts/package-skill.mjs`.
+
+A worked example (fictional brand "Acme Cashflow", three Alex Hormozi winners from the public demo):
+[`examples/remix-winning-ads/`](../../examples/remix-winning-ads/), board in `remixes/…/remix-board.html`.
 
 ## Sign in
 

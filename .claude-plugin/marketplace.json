@@ -5,16 +5,25 @@
     "url": "https://www.adspendspy.com"
   },
   "metadata": {
-    "description": "AdSpendSpy for Claude Code: research Meta ads and estimated ad spend over MCP, and rebuild top-spending landing pages for your own offer.",
+    "description": "AdSpendSpy for Claude Code: research Meta ads and estimated ad spend over MCP, remix winning ads into on-brand creatives for your product, and rebuild top-spending landing pages for your own offer.",
     "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "adspendspy",
       "source": "./plugins/adspendspy",
-      "description": "AdSpendSpy MCP server (tracked advertisers, ads, estimated spend, top landing pages), two landing-page prompts and the rebuild-landing-page skill.",
+      "description": "AdSpendSpy MCP server (tracked advertisers, ads, estimated spend, winning creatives, top landing pages), four prompts and the meta-ad-library, remix-winning-ads and rebuild-landing-page skills.",
       "category": "marketing",
-      "tags": ["meta ads", "facebook ads", "ad library", "ad spend", "landing page", "mcp"]
+      "tags": [
+        "meta ads",
+        "facebook ads",
+        "ad library",
+        "ad spend",
+        "landing page",
+        "mcp",
+        "ad creatives",
+        "brand kit"
+      ]
     }
   ]
 }

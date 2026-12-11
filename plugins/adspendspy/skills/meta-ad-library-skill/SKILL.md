@@ -50,6 +50,7 @@ After one call the server answers `401` with a sign-up link. Tell the user to si
 | `list_tracked_brands`, `search_tracked_brands`, `check_brands_tracked` | Which advertisers the account tracks, with their string `page_id` |
 | `list_brand_ads` | One advertiser's ads, newest first, with `estimated_spend` and `landing_url` |
 | `get_ad_details` | One ad by `internal_ad_id`: full text, CTA, run time, EU/US spend estimates, reach, video transcript |
+| `get_winning_creatives` | An advertiser's top statics, videos or carousels with media, hook, style labels, relaunches, visual tests and evidence why they work; to recreate them for your own brand use the `remix-winning-ads` skill |
 | `get_top_ads_stats` | Spend by hook, headline, CTA, media type and video length |
 | `get_top_landingpages_stats` | Landing pages ranked by the estimated spend pointing at them |
 | `list_new_ads`, `list_alerts`, `get_pending_alert_count` | New ads and spend alerts of tracked advertisers |

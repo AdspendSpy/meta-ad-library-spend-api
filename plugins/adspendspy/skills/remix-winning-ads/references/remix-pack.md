@@ -59,4 +59,5 @@ Field rules:
 - `variants[].id` is `V1`, `V2`, `V3`; each has a different `variable`.
 - `claims_used` lists kit `usps[].claim` values (or product price/offer) the copy relies on. Every number in the copy must come from one of them.
 - `outputs` holds generated files (relative to the pack) or URLs returned by Higgsfield: `{ "path": "out/V1.png" }` or `{ "url": "…", "model": "…" }`. Scripts append; never delete entries.
+- `mock_background` (optional) names the kit color role the board mock uses as background when the prompt's scene is not the kit background, e.g. `"primary"` for a navy gradient.
 - Placeholders are written `[[PLACEHOLDER: what is needed]]`; the lint counts them and the board highlights them.

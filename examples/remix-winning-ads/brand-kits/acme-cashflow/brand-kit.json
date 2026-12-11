@@ -1,0 +1,51 @@
+{
+  "schema": "adspendspy.brand-kit/v1",
+  "slug": "acme-cashflow",
+  "brand_name": "Acme Cashflow",
+  "website": "https://acme-cashflow.example",
+  "category": "B2B SaaS: cash-flow forecasting for agencies (fictional example brand)",
+  "products": [
+    {
+      "name": "Acme Cashflow",
+      "price": "$49 per month",
+      "offer": "free 20-minute cash-flow audit",
+      "hero": true,
+      "photos": ["assets/product-dashboard.png"]
+    }
+  ],
+  "audience": {
+    "who": "owners of marketing and creative agencies with 5 to 50 people",
+    "pains": ["clients pay late", "payroll anxiety at month end", "no idea how many months of runway are left"],
+    "desires": ["know cash 90 days ahead", "hire without fear"],
+    "awareness_stage": "problem"
+  },
+  "usps": [
+    { "claim": "forecasts your cash 90 days ahead", "proof": "product feature: 90-day forecast view", "source": "product" },
+    { "claim": "connects to QuickBooks and Xero in 2 minutes", "proof": "median setup time 2 minutes across 1,200 setups", "source": "internal onboarding data" },
+    { "claim": "trusted by 1,200 agencies", "proof": "1,200 paying agency accounts", "source": "billing system" },
+    { "claim": "cuts late invoices in half", "proof": null, "source": null }
+  ],
+  "voice": {
+    "adjectives": ["calm", "direct", "numerate"],
+    "sample": "You should know your runway before your accountant does.",
+    "words_to_avoid": ["revolutionary", "game-changer", "hustle"]
+  },
+  "visual": {
+    "colors": [
+      { "hex": "#0F2A3D", "role": "primary" },
+      { "hex": "#19C37D", "role": "accent" },
+      { "hex": "#F7F4EC", "role": "background" },
+      { "hex": "#111827", "role": "text" }
+    ],
+    "fonts": { "headline": "Inter (geometric sans, extra bold)", "body": "Inter (geometric sans)" },
+    "logo": "assets/logo.png",
+    "style_notes": "warm cream backgrounds, flat product UI, one green accent, no stock photos of people in suits",
+    "dos": ["show the product UI with real-looking numbers", "one clear number per ad"],
+    "donts": ["no red alarm colors", "no fake urgency timers"]
+  },
+  "people": { "allowed": false, "notes": "no people until we have real customers on camera" },
+  "compliance": { "regulated": false, "banned_claims": ["guaranteed profit"], "required_disclaimers": [] },
+  "markets": ["US", "GB"],
+  "languages": ["en"],
+  "competitors": [{ "name": "Alex Hormozi (public demo)", "page_id": "116482854782233" }]
+}
