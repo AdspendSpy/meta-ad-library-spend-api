@@ -34,10 +34,26 @@ Constraints: no other logos, no watermark, no extra text, no misspellings, no fa
 ```
 
 Rules:
-- Number every reference image and state its role. The product photo is image 1.
-- Brand colors as HEX with their role. Fonts by class ("geometric sans, bold") — the model does not load font files.
-- Spell unusual brand words letter by letter in a note when they are rendered wrong.
-- Never send the advertiser's ad as a reference image. The layout comes from words.
+- Number every reference image and state its role. Kit files first (product photo, logo), the layout reference last.
+- Colors as HEX with their role: the original's palette in visual 1:1 and on plain cards, the kit's palette in brand look. Fonts by class ("geometric sans like Poppins, bold") — the model does not load font files.
+- Spell unusual brand words letter by letter in a note when they are rendered wrong; repeat long words that appear twice (cover title and spine) with their spelling.
+- Whenever the image shows the brand's logo (shirt, sign, corner), send the kit logo file and say where it goes. A logo described only in words is invented, and with a layout reference it borrows the original's logo shape.
+- Visual 1:1 may add the original ad as the last image (`prompt.layout_reference: "original"`; `scripts/openai-image.mjs` downloads AdSpendSpy's permanent copy). Name it exactly: `image N = layout reference (the original ad): copy its layout, typography, spacing, text sizes, colors and lighting only; replace all text with the text below; keep the person's position, pose and framing but show a completely different person (described below); do not copy the face, hair, beard, clothing or logos of the person in image N.` Describe every element with its type kept: "a hardcover ebook standing upright … cover title …", "the founder: a woman in her late 30s …". Brand look never sends it.
+
+1:1 plain card (dark text on white), the pattern that loses most when it is "designed":
+
+```
+Use: Meta feed ad, 1:1, for <brand>. Recreate the look of image 1 one to one with new text.
+Reference images: image 1 = layout reference (the original ad): copy its layout, typography, spacing, text sizes and colors only; replace all text with the text below; do not copy any people, faces or logos from it.
+Scene: plain white background #FFFFFF and nothing else: no logo, no photo, no button, no border, no shadow.
+Layout: four centered paragraphs stacked in the middle of the canvas, equal gaps, side margins about 12%, square canvas like the original.
+Text (render exactly, once each, centered, color #1B1D2A, geometric sans like Poppins, ALL paragraphs the same font size; bold only by weight):
+  - Paragraph 1, bold: "<frame 1 with the brand's specifics>"
+  - Paragraph 2, regular: "…"
+  - Paragraph 3, regular: "…"
+  - Paragraph 4, bold: "…"
+Constraints: no other text, no logo, no emoji, no misspellings, no headline that is larger than the rest.
+```
 
 ## Higgsfield (MCP)
 

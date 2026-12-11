@@ -6,9 +6,37 @@
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
-  assetExists, hexesIn, isMain, parseArgs, PLACEHOLDER_RE, readJson, resolveKitPath, sharedRuns,
+  assetExists, fidelityOf, hexesIn, isMain, parseArgs, PLACEHOLDER_RE, readJson, resolveKitPath, sentences, sharedRuns,
   stripPlaceholders, toWords, variantCopyFields, variantPromptText,
 } from './lib.mjs';
+
+const COMMON_CAPITALIZED = new Set(['I', 'The', 'This', 'That', 'Then', 'You', 'Your', 'We', 'Our', 'It', 'If', 'And', 'But', 'Or', 'So', 'Every', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December', 'AI', 'CEO', 'Facebook', 'Instagram', 'Meta', 'Google', 'QuickBooks', 'Xero']);
+
+/** Names in the original: capitalized words inside a sentence (Alex, Vantage). Kit words are allowed. */
+function properNouns(sources, kitText) {
+  const names = new Set();
+  for (const source of sources) {
+    for (const sentence of String(source).split(/(?<=[.!?…:])\s+|\n+/)) {
+      const tokens = sentence.trim().split(/\s+/);
+      // Mid-sentence only when the previous token ends in a letter, digit or comma (not after an emoji, bullet or arrow).
+      const words = tokens.filter((t, i) => i > 0 && /[\p{L}\p{N},]$/u.test(tokens[i - 1]));
+      for (const raw of words) {
+        const w = raw.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').replace(/'s$/, '');
+        if (/^\p{Lu}\p{Ll}{2,}$/u.test(w) && !COMMON_CAPITALIZED.has(w) && !kitText.includes(w.toLowerCase())) names.add(w);
+      }
+    }
+  }
+  return [...names];
+}
+
+/** Share of the candidate's 3-word sequences that also occur in the original (0-100). */
+function copySimilarity(sources, candidate) {
+  const grams = (words) => words.slice(0, Math.max(0, words.length - 2)).map((_, i) => words.slice(i, i + 3).join(' '));
+  const source = new Set(sources.flatMap((s) => grams(toWords(s))));
+  const own = grams(toWords(candidate));
+  if (own.length === 0 || source.size === 0) return null;
+  return Math.round((own.filter((g) => source.has(g)).length / own.length) * 100);
+}
 
 // Meta personal attributes: copy that asserts or implies the reader's condition.
 const PERSONAL_ATTRIBUTE_RES = [
@@ -98,6 +126,7 @@ export function lintPack(pack, kit, { kitPath, evidence = null, min = 8 } = {}) 
     const sources = sourceTextsFor(remix, evidence);
     const names = advertiserNamesFor(remix, evidence, kit);
     const media = advertiserMediaUrls(remix, evidence);
+    const nouns = properNouns(sources, corpusLower + '\n' + String(kit.brand_name ?? '').toLowerCase());
     const variants = Array.isArray(remix.variants) ? remix.variants : [];
     const seenIds = new Set();
     const seenVariables = new Set();
@@ -118,27 +147,95 @@ export function lintPack(pack, kit, { kitPath, evidence = null, min = 8 } = {}) 
       const copyAll = Object.values(copy).join('\n');
       const prompt = variantPromptText(variant);
       const everything = copyAll + '\n' + prompt;
+      const fidelity = fidelityOf(pack, variant);
+      if (!['clone', 'brand'].includes(fidelity.visual)) errors.push(`fidelity.visual "${fidelity.visual}" must be clone or brand`);
+      if (!['clone', 'adapt'].includes(fidelity.copy)) errors.push(`fidelity.copy "${fidelity.copy}" must be clone or adapt`);
 
-      // Originality.
+      // Originality: names, products and people of the advertiser never carry over, in any mode.
       for (const name of names) {
         const re = new RegExp(`(^|[^\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'iu');
         if (re.test(everything)) errors.push(`names the advertiser "${name}"`);
       }
-      for (const [field, text] of Object.entries({ ...copy, prompt })) {
-        for (const run of sharedRuns(sources, text, min)) errors.push(`${field} copies ${toWords(run).length} words of the original: "${run}"`);
+      for (const noun of nouns) {
+        if (new RegExp(`(^|[^\\p{L}])${noun}($|[^\\p{L}])`, 'u').test(stripPlaceholders(copyAll))) errors.push(`keeps the original's name or product "${noun}": swap it for the brand's own`);
+      }
+      let verbatim = 0;
+      // Similarity compares like with like: the on-image text with the original's on-image text when known.
+      const originalOnImage = (Array.isArray(remix?.original?.on_image_text) ? remix.original.on_image_text : [remix?.original?.on_image_text]).filter((t) => typeof t === 'string' && t.trim());
+      const similarity = originalOnImage.length
+        ? copySimilarity(originalOnImage, stripPlaceholders(copy.on_image_text))
+        : copySimilarity(sources, stripPlaceholders(copy.on_image_text + '\n' + copy.primary_text));
+      const originalWords = toWords(originalOnImage.join(' ')).length;
+      if (fidelity.copy === 'clone') {
+        // 1:1 copy: the original's sentence frames with every specific swapped. A sentence repeated
+        // word for word swaps nothing; very low similarity means the frames were not kept.
+        // Generic sentences without a name or number ("Then the door shuts.") may stay word for word;
+        // more than half of the original's sentences word for word is a copy, not a remix.
+        const originals = new Set(sources.flatMap(sentences).map((s) => toWords(s).join(' ')));
+        const kept = new Set();
+        for (const field of ['on_image_text', 'primary_text', 'headline']) {
+          for (const s of sentences(copy[field])) {
+            const key = toWords(s).join(' ');
+            if (!originals.has(key)) continue;
+            if (/\p{N}/u.test(s) || nouns.some((n) => s.includes(n))) errors.push(`${field} repeats an original sentence with its specifics: "${s}" — swap them`);
+            else kept.add(key);
+          }
+        }
+        verbatim = kept.size;
+        if (originals.size && kept.size / originals.size > 0.5) errors.push(`${kept.size} of ${originals.size} original sentences are repeated word for word: that is a copy, not a remix`);
+        if (similarity !== null && similarity < 15 && originalWords >= 25) warnings.push(`copy similarity ${similarity}%: copy mode is 1:1 but the original's sentence frames are not recognizable`);
+      } else {
+        for (const [field, text] of Object.entries({ ...copy, prompt })) {
+          for (const run of sharedRuns(sources, text, min)) errors.push(`${field} copies ${toWords(run).length} words of the original: "${run}" (copy mode adapt)`);
+        }
       }
       const refs = Array.isArray(variant.prompt?.reference_images) ? variant.prompt.reference_images : [];
       for (const ref of refs) {
-        if (media.has(ref) || /^https?:/i.test(String(ref))) errors.push(`reference image "${ref}" is a URL: only the brand's own kit files may be references`);
+        if (media.has(ref) || /^https?:/i.test(String(ref))) errors.push(`reference image "${ref}" is a URL: kit files go in reference_images, the original only as prompt.layout_reference`);
         else if (!assetExists(kitPath, ref)) errors.push(`reference image "${ref}" not found inside the kit folder`);
       }
       for (const url of media) if (url && prompt.includes(url)) errors.push('the prompt contains a URL of the advertiser\'s media');
+      if (variant.prompt?.layout_reference !== undefined && variant.prompt?.layout_reference !== null) {
+        if (variant.prompt.layout_reference !== 'original') errors.push('prompt.layout_reference must be "original" or absent');
+        else if (fidelity.visual !== 'clone') errors.push('the original may be a layout reference only in visual mode clone');
+        else if (!remix?.original?.image_url) errors.push('layout_reference "original" needs original.image_url');
+        else {
+          if (!/layout (and style )?reference/i.test(prompt)) errors.push('name the original\'s role in the prompt: "layout reference" (layout, typography, spacing, colors only)');
+          if (!/(replace|rewrite) (all|every|the) (text|words|copy)/i.test(prompt)) errors.push('the prompt must say to replace all text of the layout reference');
+          if (!/do not (copy|reproduce|keep)[^.\n]{0,60}(people|person|face|logo)/i.test(prompt)) errors.push('the prompt must forbid copying people and logos of the layout reference');
+        }
+      }
 
-      // Brand.
+      // Elements (correction 2026-12-11: an ebook cover became a laptop in a "1:1" remix): in visual 1:1 every
+      // element of the original keeps its type (book stays a book, person stays a person), filled with the brand's own.
+      const elements = Array.isArray(remix?.dna?.elements) ? remix.dna.elements : [];
+      if (fidelity.visual === 'clone' && elements.length) {
+        const map = Array.isArray(variant.element_map) ? variant.element_map : [];
+        const norm = (t) => String(t ?? '').trim().toLowerCase();
+        for (const el of elements) {
+          const hit = map.find((m) => norm(m.element) === norm(el.element));
+          if (!hit) errors.push(`visual 1:1: element "${el.element}" (${el.type}) is missing in element_map`);
+          else if (norm(hit.type) !== norm(el.type)) errors.push(`visual 1:1: "${el.element}" is a ${el.type} in the original but a ${hit.type} here; keep the type or use visual brand`);
+          if (hit && norm(el.type) === 'person' && kit.people?.allowed === false) errors.push(`visual 1:1 needs a person for "${el.element}" but the kit allows no people: ask the user (founder photo, people allowed) or use visual brand`);
+        }
+        if (elements.some((el) => norm(el.type) === 'person') && !/(different person|not the person|do not copy[^.\n]{0,60}(face|person))/i.test(prompt)) errors.push('a person slot needs a different person: say "a completely different person" and forbid copying the original\'s face');
+      }
+
+      // Look: clone keeps the original's palette; brand applies the kit, except on plain text cards.
       const promptHexes = hexesIn(prompt);
-      if (!promptHexes.some((h) => kitHexes.has(h))) errors.push(`no brand color: name at least one kit HEX (${[...kitHexes].join(', ')}) in the prompt`);
-      const foreign = promptHexes.filter((h) => !kitHexes.has(h));
-      if (foreign.length) warnings.push(`colors not in the kit: ${foreign.join(', ')} (leftover from the original?)`);
+      const dnaHexes = new Set((remix?.dna?.palette_roles || []).map((p) => String(p.hex ?? '').toUpperCase()).filter((h) => /^#[0-9A-F]{6}$/.test(h)));
+      const plain = remix?.dna?.design === 'plain';
+      if (fidelity.visual === 'clone' || plain) {
+        if (dnaHexes.size && !promptHexes.some((h) => dnaHexes.has(h))) errors.push(`visual ${plain ? 'of a plain card' : 'mode clone'}: name the original's colors (${[...dnaHexes].join(', ')}) in the prompt`);
+      } else {
+        if (!promptHexes.some((h) => kitHexes.has(h))) errors.push(`no brand color: name at least one kit HEX (${[...kitHexes].join(', ')}) in the prompt`);
+        const foreign = promptHexes.filter((h) => !kitHexes.has(h));
+        if (foreign.length) warnings.push(`colors not in the kit: ${foreign.join(', ')} (leftover from the original?)`);
+      }
+      // A logo the prompt asks for but does not send gets invented, and borrows the layout reference's logo
+      // (2026-12-11: a shirt logo came out like the original's). Send the kit logo whenever the prompt draws it.
+      const brandRe = String(kit.brand_name ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (logo && !refs.includes(logo) && new RegExp(`((${brandRe})[^.\\n]{0,15}logo|brand logo|logo of the brand)`, 'i').test(prompt.replace(/no (other|unrelated) logos?/gi, ''))) errors.push(`the prompt draws the ${kit.brand_name} logo but does not send ${logo}: add it to reference_images, or the model invents one (and borrows the original's)`);
       const hasBrand = everything.toLowerCase().includes(String(kit.brand_name ?? '').toLowerCase()) || (logo && refs.includes(logo));
       if (!hasBrand) warnings.push('neither the brand name nor the logo reference appears');
 
@@ -190,12 +287,12 @@ export function lintPack(pack, kit, { kitPath, evidence = null, min = 8 } = {}) 
 
       // Readability.
       const onImageWords = toWords(stripPlaceholders(copy.on_image_text)).length;
-      if (onImageWords > 30) warnings.push(`${onImageWords} words on the image: fine for a letter-style static, check legibility at phone size`);
+      if (onImageWords > Math.max(30, Math.round(originalWords * 1.3))) warnings.push(`${onImageWords} words on the image${originalWords ? ` (original: ${originalWords})` : ''}: check legibility at phone size`);
       if (!copy.on_image_text.trim() && !variant.video_prompt) warnings.push('no on-image text');
       const placeholders = (everything.match(PLACEHOLDER_RE) || []).length;
       if (placeholders) warnings.push(`${placeholders} placeholder(s) to fill before generating`);
 
-      report.variants.push({ remix: r, id, ok: errors.length === 0, errors, warnings, placeholders });
+      report.variants.push({ remix: r, id, ok: errors.length === 0, fidelity, copy_similarity: similarity, verbatim_generic_sentences: verbatim, errors, warnings, placeholders });
       report.errors += errors.length;
       report.warnings += warnings.length;
     });
@@ -229,7 +326,7 @@ if (isMain(import.meta.url)) {
   else {
     report.pack_errors.forEach((m) => console.log(`pack error: ${m}`));
     for (const v of report.variants) {
-      console.log(`${v.ok ? 'PASS' : 'FAIL'} remix ${v.remix} ${v.id}${v.placeholders ? ` (${v.placeholders} placeholder(s))` : ''}`);
+      console.log(`${v.ok ? 'PASS' : 'FAIL'} remix ${v.remix} ${v.id} · visual ${v.fidelity.visual} · copy ${v.fidelity.copy}${v.copy_similarity !== null ? ` · similarity ${v.copy_similarity}%` : ''}${v.placeholders ? ` (${v.placeholders} placeholder(s))` : ''}`);
       v.errors.forEach((m) => console.log(`  error:   ${m}`));
       v.warnings.forEach((m) => console.log(`  warning: ${m}`));
     }

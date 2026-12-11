@@ -8,44 +8,129 @@
     {
       "name": "Acme Cashflow",
       "price": "$49 per month",
-      "offer": "free 20-minute cash-flow audit",
+      "offer": "free 20-minute cash-flow audit, open for the next 14 days, 40 slots per week",
       "hero": true,
-      "photos": ["assets/product-dashboard.png"]
+      "photos": [
+        "assets/product-dashboard.png"
+      ]
+    },
+    {
+      "name": "The 90-Day Cash-Flow Playbook",
+      "price": "free",
+      "offer": "free ebook with 7 cash-flow forecast templates",
+      "hero": false,
+      "photos": []
     }
   ],
   "audience": {
     "who": "owners of marketing and creative agencies with 5 to 50 people",
-    "pains": ["clients pay late", "payroll anxiety at month end", "no idea how many months of runway are left"],
-    "desires": ["know cash 90 days ahead", "hire without fear"],
+    "pains": [
+      "clients pay late",
+      "payroll anxiety at month end",
+      "no idea how many months of runway are left"
+    ],
+    "desires": [
+      "know cash 90 days ahead",
+      "hire without fear"
+    ],
     "awareness_stage": "problem"
   },
   "usps": [
-    { "claim": "forecasts your cash 90 days ahead", "proof": "product feature: 90-day forecast view", "source": "product" },
-    { "claim": "connects to QuickBooks and Xero in 2 minutes", "proof": "median setup time 2 minutes across 1,200 setups", "source": "internal onboarding data" },
-    { "claim": "trusted by 1,200 agencies", "proof": "1,200 paying agency accounts", "source": "billing system" },
-    { "claim": "cuts late invoices in half", "proof": null, "source": null }
+    {
+      "claim": "forecasts your cash 90 days ahead",
+      "proof": "product feature: 90-day forecast view",
+      "source": "product"
+    },
+    {
+      "claim": "connects to QuickBooks and Xero in 2 minutes",
+      "proof": "median setup time 2 minutes across 1,200 setups",
+      "source": "internal onboarding data"
+    },
+    {
+      "claim": "trusted by 1,200 agencies",
+      "proof": "1,200 paying agency accounts",
+      "source": "billing system"
+    },
+    {
+      "claim": "founded by a former agency owner who ran a 40-person agency",
+      "proof": "founder bio: ran a 40-person agency for 9 years",
+      "source": "about page"
+    },
+    {
+      "claim": "cuts late invoices in half",
+      "proof": null,
+      "source": null
+    }
   ],
   "voice": {
-    "adjectives": ["calm", "direct", "numerate"],
+    "adjectives": [
+      "calm",
+      "direct",
+      "numerate"
+    ],
     "sample": "You should know your runway before your accountant does.",
-    "words_to_avoid": ["revolutionary", "game-changer", "hustle"]
+    "words_to_avoid": [
+      "revolutionary",
+      "game-changer",
+      "hustle"
+    ]
   },
   "visual": {
     "colors": [
-      { "hex": "#0F2A3D", "role": "primary" },
-      { "hex": "#19C37D", "role": "accent" },
-      { "hex": "#F7F4EC", "role": "background" },
-      { "hex": "#111827", "role": "text" }
+      {
+        "hex": "#0F2A3D",
+        "role": "primary"
+      },
+      {
+        "hex": "#19C37D",
+        "role": "accent"
+      },
+      {
+        "hex": "#F7F4EC",
+        "role": "background"
+      },
+      {
+        "hex": "#111827",
+        "role": "text"
+      }
     ],
-    "fonts": { "headline": "Inter (geometric sans, extra bold)", "body": "Inter (geometric sans)" },
+    "fonts": {
+      "headline": "Inter (geometric sans, extra bold)",
+      "body": "Inter (geometric sans)"
+    },
     "logo": "assets/logo.png",
     "style_notes": "warm cream backgrounds, flat product UI, one green accent, no stock photos of people in suits",
-    "dos": ["show the product UI with real-looking numbers", "one clear number per ad"],
-    "donts": ["no red alarm colors", "no fake urgency timers"]
+    "dos": [
+      "show the product UI with real-looking numbers",
+      "one clear number per ad"
+    ],
+    "donts": [
+      "no red alarm colors",
+      "no fake urgency timers"
+    ]
   },
-  "people": { "allowed": false, "notes": "no people until we have real customers on camera" },
-  "compliance": { "regulated": false, "banned_claims": ["guaranteed profit"], "required_disclaimers": [] },
-  "markets": ["US", "GB"],
-  "languages": ["en"],
-  "competitors": [{ "name": "Alex Hormozi (public demo)", "page_id": "116482854782233" }]
+  "people": {
+    "allowed": true,
+    "notes": "Fictional founder persona for this example brand: Maya, late 30s, shoulder-length dark brown hair, navy overshirt over a white t-shirt with a small green Acme Cashflow logo, warm confident look. AI-generated; must never resemble a real person or the original ad's person."
+  },
+  "compliance": {
+    "regulated": false,
+    "banned_claims": [
+      "guaranteed profit"
+    ],
+    "required_disclaimers": []
+  },
+  "markets": [
+    "US",
+    "GB"
+  ],
+  "languages": [
+    "en"
+  ],
+  "competitors": [
+    {
+      "name": "Alex Hormozi (public demo)",
+      "page_id": "116482854782233"
+    }
+  ]
 }

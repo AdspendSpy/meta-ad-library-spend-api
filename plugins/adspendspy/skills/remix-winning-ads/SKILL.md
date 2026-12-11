@@ -1,15 +1,15 @@
 ---
 name: remix-winning-ads
-description: "Turn Meta ads that carry real estimated ad spend into new on-brand ad creatives for the user's own product, for one or many brands. Pulls a competitor's winning statics, videos and carousels from AdSpendSpy with evidence (spend rank, x median, days live, relaunches, visual tests), explains why each works, transfers only the structure to the user's brand kit (colors, fonts, product photos, USPs with proof, dos and don'ts) and writes 3 test variants with ready prompts for the OpenAI image API, the Higgsfield MCP (images and video) or copy and paste. Lints every prompt for copied text, advertiser names, missing brand colors, unproven claims and Meta ad policy risks, and renders an HTML remix board. Use when the user wants to recreate, remix, model or 'steal like an artist' a competitor's best ads, generate ads like the winners for their product, turn top statics into image prompts, make Higgsfield or Seedance videos from winning ads, or set up brand kits for ad generation. Requires the AdSpendSpy MCP server (account or public demo)."
+description: "Turn Meta ads that carry real estimated ad spend into new ad creatives (1:1 remix or brand-adapted) for the user's own product, for one or many brands. Pulls a competitor's winning statics, videos and carousels from AdSpendSpy with evidence (spend rank, x median, days live, relaunches, visual tests), explains why each works (including cold vs retargeting), rebuilds it for the user's brand kit (colors, fonts, product photos, USPs with proof, dos and don'ts) either 1:1 (same look, same sentence frames, only the business swapped) or brand-adapted, and writes 3 test variants with ready prompts for the OpenAI image API, the Higgsfield MCP (images and video) or copy and paste. Lints every prompt for copied text, advertiser names, missing brand colors, unproven claims and Meta ad policy risks, and renders an HTML remix board. Use when the user wants to recreate, remix, model or 'steal like an artist' a competitor's best ads, generate ads like the winners for their product, turn top statics into image prompts, make Higgsfield or Seedance videos from winning ads, or set up brand kits for ad generation. Requires the AdSpendSpy MCP server (account or public demo)."
 ---
 
 # Remix Winning Ads
 
 Ad spy tools show you what others run. This skill turns what **works** into **your** next ads.
 
-The difference is the data. AdSpendSpy knows which ads an advertiser keeps paying for: estimated spend, its rank against the same advertiser's other ads, how long it ran, whether it was relaunched, which visuals were tested against the same copy, and who it reached. You use that evidence to explain *why* an ad works, keep exactly that mechanism, and rebuild it with the user's brand: their product photo, colors, fonts, proof and voice.
+The difference is the data. AdSpendSpy knows which ads an advertiser keeps paying for: estimated spend, its rank against the same advertiser's other ads, how long it ran, whether it was relaunched, which visuals were tested against the same copy, and who it reached. You use that evidence to explain *why* an ad works and rebuild it for the user's business: by default **1:1** (the same look and the same sentence frames, only the specifics swapped), or adapted to the brand's look and voice.
 
-It is a remix, never a copy. Read `references/policy-and-originality.md` once before the first remix.
+A remix swaps every specific of the advertiser: names, products, people, numbers, claims, logos. Read `references/policy-and-originality.md` once before the first remix.
 
 ## Output
 
@@ -65,15 +65,28 @@ For each picked ad, **look at the pixels**: open `media.image_url`, every `cards
 
 "Why it works" has 3 points. Each cites a data line, for example: "Copy is the winner: the same copy ran with 10 visuals (same_copy_variants), so the visual is the variable", "Ran 70 days and was relaunched (2 copies): it kept earning budget", "13.2× this advertiser's median estimated spend". No data line, no claim.
 
-## 5. Transfer map and variants
+## 5. Fidelity, transfer map and variants
 
-1. **Transfer map** per ad: `element | original | ours | action` where action is `keep structure`, `replace` or `drop`. Everything brand-specific is replaced from the kit: product, people, colors (HEX), fonts, logo, proof, offer, CTA target. An element without kit material becomes `[[PLACEHOLDER: what is needed]]`.
-2. **Test matrix**, 3 variants per ad, one variable each:
-   - `V1` closest structural transfer (same angle, hook pattern, layout).
-   - `V2` new hook, same layout and visual system.
-   - `V3` same hook, new visual or format (for example letter-style static → product hero, static → 9:16 video).
-3. Per variant: exact on-image text in quotes, primary text, headline, CTA, aspect and size, the claims used (must exist in the kit), and the generator prompt from `references/generators.md`.
-4. Never pass the advertiser's image or video to a generator and never name the advertiser in a prompt. Describe the structure in words; the only reference images are the user's own files from the kit.
+**Two dials** (decision 2026-12-11: a remix that changes the look and the words of a winner throws away what was proven):
+
+| Dial | `clone` (1:1) | the other value |
+|---|---|---|
+| `visual` | the original's canvas, colors, typography, text sizes, alignment, layout **and every element with its type**: a book stays a book (the brand's own title), a person stays a person (a different one), a sign stays a sign; only content changes | `brand`: same layout, the kit's colors, fonts and logo; elements may change type |
+| `copy` | the original's sentence frames in the same order, length and rhythm; only the specifics change (product, offer, numbers, names, pain) | `adapt`: same angle and hook pattern, own sentences |
+
+Ask once per run; default **1:1 for both**. A plain card (dark text on white, no design: `dna.design: "plain"`) keeps its neutral colors in every mode: brand colors would break the format that won.
+
+1. **Transcribe the original first**: every word on the image, in reading order, into `original.on_image_text`, with weight and size per block. This is what 1:1 copy is built from.
+2. **Copy frames**: turn each original sentence into a frame with slots (`"For the next {N} days, you can put your biggest {problem} in front of {expert}. Then the door shuts."`), store them in `dna.copy_frames`, then fill the slots only from the kit. Generic sentences without a name or number may stay word for word; sentences with the advertiser's names, products, numbers or claims never do.
+3. **Elements**: list every visible element of the original with its type in `dna.elements` (`ebook cover` = book, `founder next to it` = person, `building sign on the cover` = building with sign, `caption` = text). In visual 1:1 each one keeps its type in `variant.element_map`, filled with the brand's own: its lead magnet or product of the same kind, its founder or creator (from the kit's people rule; a different person, never the original's face), its sign. If the kit has nothing of that type (no ebook, no people allowed), ask the user once: provide it, accept a [[PLACEHOLDER]], or use the brand look for this ad. Never swap the type silently (a book that becomes a laptop is not 1:1).
+4. **Audience temperature**: decide whether the original speaks to cold, warm or retargeting audiences (it names people or products without introduction, sells a closing window → warm/retargeting). Say it, label it as inferred, and tell the user where to run the remix.
+5. **Transfer map** per ad: `element | original | ours | action` (`keep structure`, `replace`, `drop`). A slot without kit material becomes `[[PLACEHOLDER: what is needed]]`; in 1:1 copy a deadline, seat limit or number the kit lacks is a placeholder, never invented.
+6. **Variants**, 3 per ad:
+   - `V1` the chosen fidelity (default visual 1:1 + copy 1:1): put it next to the original; it must look and read like the original with the user's business in it.
+   - `V2` new hook, same look (copy `adapt`).
+   - `V3` brand look with the same copy (`visual: brand`), or for a plain card a new format with the same look and copy (e.g. 9:16).
+7. Per variant: `fidelity`, `element_map` (visual 1:1), on-image text as blocks (`{text, weight, size}`), a `canvas` for the board mock, primary text, headline, CTA, aspect and size (keep the original's aspect for 1:1), the claims used, and the prompt from `references/generators.md`.
+8. Visual 1:1 may send the original as **layout reference** (`prompt.layout_reference: "original"`, always the last image): the prompt names it "layout reference", tells the model to replace all text, to keep a person's position and pose but show a completely different person, and not to copy faces, clothing or logos. Brand look never sends the original. The advertiser's name never appears in a prompt.
 
 Write everything into `remix-pack.json` (schema in `references/remix-pack.md`).
 
@@ -86,7 +99,14 @@ node scripts/brand-kit-check.mjs brand-kits/<slug>
 node scripts/prompt-lint.mjs remixes/<slug>/<run>/remix-pack.json --kit brand-kits/<slug>/brand-kit.json --evidence remixes/<slug>/<run>/evidence.json --out remixes/<slug>/<run>/lint-report.json
 ```
 
-The lint fails a variant for: the advertiser's name, any run of 8+ words shared with the original copy or transcript, an advertiser media URL as reference, no kit HEX color in the prompt, words from `voice.words_to_avoid` or `compliance.banned_claims`, numbers or superlatives not backed by the kit, Meta personal-attribute phrasing, sizes the generator cannot make. Warnings (long on-image text, no logo reference, fake UI elements) go into the board.
+The lint fails a variant for: the advertiser's name or the original's names and products (capitalized words like "Vantage"), numbers or superlatives not backed by the kit, words from `voice.words_to_avoid` or `compliance.banned_claims`, Meta personal-attribute phrasing, sizes the generator cannot make, advertiser media outside `layout_reference`, and per mode:
+
+- copy `clone`: an original sentence repeated with its specifics, or more than half of the original's sentences word for word (a copy, not a remix); a warning when the frames are no longer recognizable (similarity under 15% on texts of 25+ words).
+- copy `adapt`: any run of 8+ words shared with the original.
+- visual `clone`: an element of `dna.elements` missing in `element_map` or with another type; a person slot when the kit allows no people; a person slot without "a completely different person" in the prompt.
+- visual `clone` or a plain card: the original's palette HEX missing in the prompt; visual `brand`: no kit HEX.
+
+The report shows each variant's fidelity and copy similarity; the board shows both next to the mock.
 
 ## 7. Generate (only after a yes)
 
@@ -104,7 +124,7 @@ Look at every generated image before showing it: product correct, text spelled r
 node scripts/remix-board.mjs remixes/<slug>/<run>/remix-pack.json --kit brand-kits/<slug>/brand-kit.json --lint remixes/<slug>/<run>/lint-report.json --out remixes/<slug>/<run>/remix-board.html
 ```
 
-Open it for the user. Per ad: the original with its evidence → Creative DNA → why it works → transfer map → 3 variants with on-image text, prompt (copy button), lint status and the generated image when it exists.
+Open it for the user. Per ad: the original with its evidence → Creative DNA → why it works → transfer map → 3 variants with a mock drawn from the variant's `canvas` (so V1 can be compared with the original at a glance), fidelity, similarity, prompt (copy button), lint status and the generated image when it exists. Look at V1 next to the original before you report: if it does not look and read like the original, fix it.
 
 Report at the end: board path, the 3 ads and their evidence in one line each, variants generated or not, open placeholders, and the line `Data: AdSpendSpy — estimated spend, cumulative EUR estimate`.
 

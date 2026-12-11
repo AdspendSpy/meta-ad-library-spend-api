@@ -114,9 +114,16 @@ export function resolveKitPath(packPath, pack, explicit) {
   return null;
 }
 
+/** on_image_text entries are strings or {text, weight, size} blocks. */
+export function blockText(block) {
+  return typeof block === 'string' ? block : String(block?.text ?? '');
+}
+
 export function variantCopyFields(variant) {
+  // mock_only blocks are labels for the board mock ("[founder next to the book]"), not ad text.
+  const blocks = Array.isArray(variant.on_image_text) ? variant.on_image_text.filter((b) => !(b && typeof b === 'object' && b.mock_only)) : null;
   return {
-    on_image_text: Array.isArray(variant.on_image_text) ? variant.on_image_text.join('\n') : String(variant.on_image_text ?? ''),
+    on_image_text: blocks ? blocks.map(blockText).join('\n') : blockText(variant.on_image_text),
     primary_text: String(variant.primary_text ?? ''),
     headline: String(variant.headline ?? ''),
     cta: String(variant.cta ?? ''),
@@ -127,6 +134,22 @@ export function variantPromptText(variant) {
   const parts = [variant?.prompt?.text ?? ''];
   if (variant?.video_prompt) parts.push(typeof variant.video_prompt === 'string' ? variant.video_prompt : variant.video_prompt.text ?? '');
   return parts.join('\n');
+}
+
+/** Sentences with 4+ words. */
+export function sentences(text) {
+  return String(text ?? '').split(/(?<=[.!?…])\s+|\n+/).map((s) => s.trim()).filter((s) => toWords(s).length >= 4);
+}
+
+/**
+ * Fidelity of a variant: visual "clone" (the original's look 1:1) or "brand" (layout kept, brand look);
+ * copy "clone" (the original's sentence frames 1:1, specifics swapped) or "adapt" (own sentences).
+ * Variant value wins over the pack default; the default is clone/clone (decision 2026-12-11).
+ */
+export function fidelityOf(pack, variant) {
+  const visual = variant?.fidelity?.visual ?? pack?.fidelity?.visual ?? 'clone';
+  const copy = variant?.fidelity?.copy ?? pack?.fidelity?.copy ?? 'clone';
+  return { visual, copy };
 }
 
 export const PLACEHOLDER_RE = /\[\[[^\]]*\]\]/g;

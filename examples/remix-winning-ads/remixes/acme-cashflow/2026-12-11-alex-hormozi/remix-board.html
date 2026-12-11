@@ -44,6 +44,8 @@ table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{t
 .variant header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.variant header b{background:#14171F;color:#fff;border-radius:8px;padding:2px 8px;font-size:13px}.var{font-size:13px;color:#3B4456;flex:1}
 .lint{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}.lint.pass{background:#DDF5E6;color:#0B6B33}.lint.warn{background:#FFF1D6;color:#8A5300}.lint.fail{background:#FDE7E7;color:#A61B1B}.lint.none{background:#ECEEF2;color:#5B6475}
 .canvas{position:relative;border-radius:12px;overflow:hidden;border:1px solid #E3E6EC;width:100%}.canvas.gen img{width:100%;height:100%;object-fit:cover;display:block}
+.faithful{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;padding:9% 9%;gap:5cqw;line-height:1.32}.faithful .fbody{display:flex;flex-direction:column;gap:4.2cqw;flex:1;min-height:0;justify-content:center}.fspace{flex:1}.fmock{font-size:2.8cqw;font-style:italic;opacity:.75;border:1px dashed currentColor;border-radius:1.5cqw;padding:2cqw 3cqw}.faithful .tag{top:10px;left:auto;right:10px;background:#0E1424B3;color:#fff}.flogo{height:7cqw;object-fit:contain;align-self:center}.fprod{width:100%;min-height:0;flex:1;object-fit:contain}.fbtn{display:flex}.faithful .pill{font-size:3.4cqw;padding:2cqw 4cqw}
+.fid{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:#5B6475}.fid span{background:#F1F3F6;border-radius:8px;padding:2px 8px}.fid b{color:#14171F}
 .mock{display:flex;flex-direction:column;padding:7% 7% 6%;gap:4%}.mock .tag{top:10px;left:auto;right:10px;background:#0E1424B3;color:#fff}.mspacer{flex:1}
 .mlogo{height:7%;max-width:40%;object-fit:contain;align-self:flex-start}.mbrand{font-weight:800;font-size:13px;letter-spacing:.02em}
 .mtext{display:flex;flex-direction:column;gap:8px}.mh{font-weight:800;font-size:clamp(16px,1.9vw,26px);line-height:1.1;letter-spacing:-.01em}.mp{font-size:13px;line-height:1.35;opacity:.92}
@@ -96,115 +98,95 @@ footer{margin-top:48px;color:#5B6475;font-size:13px;display:flex;justify-content
       </article>
       <article class="card">
         <h3>Creative DNA</h3>
-        <dl class="dna"><dt>Angle</dt><dd>a personal note that names a problem the reader already knows and offers direct access to the person who fixes it</dd><dt>Hook pattern</dt><dd>announcement with a time limit</dd><dt>Awareness</dt><dd>problem</dd><dt>Format</dt><dd>letter static (text only)</dd><dt>Typography</dt><dd>geometric sans, bold opener and closer, regular body, centered, sentence case</dd><dt>Subject</dt><dd>none: only text on white</dd><dt>Proof device</dt><dd>implied authority (the fixer has solved it many times)</dd><dt>Offer</dt><dd>limited access window</dd><dt>CTA</dt><dd>Sign up</dd></dl>
-        <div class="zones"><div class="zone" style="flex:15"><b>top margin</b><span>empty</span></div><div class="zone" style="flex:20"><b>opener</b><span>3 lines, bold, centered</span></div><div class="zone" style="flex:20"><b>body 1</b><span>3 lines, regular</span></div><div class="zone" style="flex:20"><b>body 2</b><span>3 lines, regular</span></div><div class="zone" style="flex:15"><b>closer</b><span>2 lines, bold</span></div><div class="zone" style="flex:10"><b>bottom margin</b><span>empty</span></div></div>
+        <dl class="dna"><dt>Angle</dt><dd>a short window of direct access to the expert; the reader already knows the problem</dd><dt>Hook pattern</dt><dd>announcement with a time limit</dd><dt>Awareness</dt><dd>most_aware</dd><dt>Format</dt><dd>letter static: dark text on white, no design</dd><dt>Typography</dt><dd>geometric sans (Poppins-like), one size for everything, bold only for the first and last paragraph, centered</dd><dt>Subject</dt><dd>none: text only</dd><dt>Proof device</dt><dd>implied authority of the expert</dd><dt>Offer</dt><dd>limited window (days) and limited seats</dd><dt>CTA</dt><dd>Sign up</dd></dl>
+        <div class="zones"><div class="zone" style="flex:20"><b>top margin</b><span>empty</span></div><div class="zone" style="flex:15"><b>paragraph 1</b><span>3 lines, bold, centered</span></div><div class="zone" style="flex:15"><b>paragraph 2</b><span>3 lines, regular</span></div><div class="zone" style="flex:15"><b>paragraph 3</b><span>3 lines, regular</span></div><div class="zone" style="flex:10"><b>paragraph 4</b><span>2 lines, bold</span></div><div class="zone" style="flex:25"><b>bottom margin</b><span>empty</span></div></div>
         <div class="pal"><span class="sw" title="background"><i style="background:#FFFFFF"></i>background</span><span class="sw" title="text"><i style="background:#1B1D2A"></i>text</span></div>
         
       </article>
       <article class="card why">
         <h3>Why it works</h3>
-        <ol><li><p>The advertiser bet the budget on it: the second-highest estimate of all its ads.</p><code>spend_rank 2 of 3,266 · 18.7x advertiser median</code></li><li><p>Fast winner: it reached that spend in 17 days, so the plain-text format did not need time to learn.</p><code>days_live 17 · top_decile + spend_outlier</code></li><li><p>A text-only card is a pattern break in a photo feed, and large plain type stays readable for the older audience Meta delivered it to.</p><code>audience: 55-64 female 21.1%, 65+ female 13.4% (EU/UK reach)</code></li></ol>
+        <ol><li><p>The advertiser bet the budget on it: the second-highest estimate of all its ads.</p><code>spend_rank 2 of 3,266 · 18.7x advertiser median</code></li><li><p>Fast winner: it reached that spend in 17 days, so the plain-text format did not need time to learn.</p><code>days_live 17 · top_decile + spend_outlier</code></li><li><p>Built for warm audiences: it names the expert and the program without introducing them and sells a closing window. Run the remix to website visitors and engagers, not cold.</p><code>inferred from the copy (no targeting data in the Ad Library)</code></li></ol>
       </article>
     </div>
-    <details class="transfer"><summary>Transfer map · 6 elements</summary><table><thead><tr><th>Element</th><th>Original</th><th>Acme Cashflow</th><th>Action</th></tr></thead><tbody><tr><td>format</td><td>text-only letter on white</td><td>text-only letter on warm cream #F7F4EC</td><td><span class="act keep">keep structure</span></td></tr><tr><td>opener</td><td>time-limited access to the founder</td><td>the late-paying client the reader already knows about</td><td><span class="act replace">replace</span></td></tr><tr><td>scarcity</td><td>door closes after a fixed period</td><td><mark class="ph">[[PLACEHOLDER: a real deadline, only if Acme has one]]</mark></td><td><span class="act drop">drop</span></td></tr><tr><td>proof</td><td>founder authority</td><td>90-day forecast + QuickBooks/Xero connection from the kit</td><td><span class="act replace">replace</span></td></tr><tr><td>closer</td><td>loss framing</td><td>the brand voice line about runway</td><td><span class="act replace">replace</span></td></tr><tr><td>logo</td><td>none</td><td>Acme logo small at the bottom</td><td><span class="act replace">replace</span></td></tr></tbody></table></details>
+    <details class="transfer"><summary>Transfer map · 6 elements</summary><table><thead><tr><th>Element</th><th>Original</th><th>Acme Cashflow</th><th>Action</th></tr></thead><tbody><tr><td>look</td><td>dark text on white, one font size, bold first and last paragraph</td><td>identical look, new text</td><td><span class="act keep">keep structure</span></td></tr><tr><td>window</td><td>next 30 days</td><td>next 14 days (kit offer)</td><td><span class="act replace">replace</span></td></tr><tr><td>expert</td><td>the founder by first name</td><td>our forecasting team</td><td><span class="act replace">replace</span></td></tr><tr><td>format of access</td><td>live sessions inside the program</td><td>20-minute live call inside Acme Cashflow</td><td><span class="act replace">replace</span></td></tr><tr><td>scarcity</td><td>a month only holds so many seats</td><td>a week only holds 40 slots (kit offer)</td><td><span class="act replace">replace</span></td></tr><tr><td>closer</td><td>days in words + loss line</td><td>same frame, our pain (guessing)</td><td><span class="act keep">keep structure</span></td></tr></tbody></table></details>
     <div class="variants"><article class="variant">
-    <header><b>V1</b><span class="var">closest structural transfer</span><span class="lint warn">! 1 warning</span></header>
-    <div class="canvas mock" style="aspect-ratio:1024 / 1280;background:#F7F4EC;color:#111827">
-    <img class="mlogo" src="../../../brand-kits/acme-cashflow/assets/logo.png" alt="">
-    <div class="mtext">
-      <div class="mh" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">You already know which client pays late. You just don&#39;t know what it does to your cash over the next 90 days.</div>
-      <div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">Acme Cashflow connects to QuickBooks or Xero and forecasts your cash 90 days ahead.</div><div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">Book a free 20-minute cash-flow audit. We walk through your next 90 days with you, line by line.</div><div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">Know your runway before your accountant does.</div>
-    </div>
-    <div class="mspacer"></div>
-    <div class="mfoot"><span class="pill" style="background:#0F2A3D;color:#FFFFFF">Book now</span></div>
-    <span class="tag">Brand mock · not generated</span>
-  </div>
+    <header><b>V1</b><span class="var">1:1 remix (look and copy)</span><span class="lint pass">✓ lint passed</span></header>
+    <div class="fid"><span>Visual <b>1:1</b></span><span>Copy <b>1:1</b></span><span>similarity <b>33%</b></span></div>
+    <div class="canvas gen" style="aspect-ratio:1024 / 1024"><img src="out/remix0-v1-20261211-212128-1.png" alt="Generated V1" loading="lazy"><span class="tag">Generated</span></div>
     <div class="copyblock">
-      <div><label>Headline</label><p class="hl">See your cash 90 days ahead</p></div>
-      <div><label>Primary text</label><p class="pt">Late clients don&#39;t feel urgent until payroll week. Acme Cashflow forecasts your agency&#39;s cash 90 days ahead, so you see the gap while there is still time to act. Book a free 20-minute cash-flow audit.</p></div>
-      <div class="meta"><span>4:5 · 1024x1280</span><span>gpt-image-2.6-flare</span></div>
+      <div><label>Headline</label><p class="hl">Book your cash-flow audit</p></div>
+      <div><label>Primary text</label><p class="pt">Our cash-flow audit opens for the next 14 days. 20 minutes, live, your next 90 days of cash on one screen. A week only holds 40 slots.</p></div>
+      <div class="meta"><span>1:1 · 1024x1024</span><span>gpt-image-2.6-flare</span></div>
     </div>
     <div class="prompt">
       <div class="phead"><label>Prompt</label><button class="copy" data-target="p-0-V1">Copy prompt</button></div>
-      <pre id="p-0-V1">Use: Meta feed ad, 4:5, for Acme Cashflow (cash-flow forecasting for agencies). A letter-style static: only text, no photo.
-Reference images: image 1 = the brand logo, place it small and centered in the bottom 8%, unchanged.
-Scene: flat warm cream background #F7F4EC, generous margins, nothing else.
-Layout: top 15% empty; opener 20%; body paragraph 20%; body paragraph 20%; closer 15%; logo in the bottom 10%.
-Text (render exactly, once each, centered, color #111827, no other text):
-  - Opener, bold, 3 lines: &quot;You already know which client pays late. You just don&#39;t know what it does to your cash over the next 90 days.&quot;
-  - Body, regular: &quot;Acme Cashflow connects to QuickBooks or Xero and forecasts your cash 90 days ahead.&quot;
-  - Body, regular: &quot;Book a free 20-minute cash-flow audit. We walk through your next 90 days with you, line by line.&quot;
-  - Closer, bold, 2 lines, the word &quot;runway&quot; in green #19C37D: &quot;Know your runway before your accountant does.&quot;
-Style: geometric sans (Inter-like), extra bold for opener and closer, regular body, comfortable line height, looks like a calm personal note. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.
-Constraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.</pre>
-      <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 1: assets/logo.png</span></li></ul>
+      <pre id="p-0-V1">Use: Meta feed, 1:1, ad for Acme Cashflow. Recreate the look of image 1 one to one with new text.
+Reference images: image 1 = layout reference (the original ad): copy its layout, typography, spacing, text sizes and colors only; replace all text with the text below; do not copy any people, faces or logos from it.
+Scene: plain white background #FFFFFF and nothing else: no logo, no photo, no button, no border, no shadow.
+Layout: four centered paragraphs stacked in the middle of the canvas, equal gaps between paragraphs, side margins about 12%, square canvas like the original.
+Text (render exactly, once each, centered, color #1B1D2A, geometric sans like Poppins, ALL paragraphs the same font size; bold only by weight):
+  - Paragraph 1, bold: &quot;For the next 14 days, you can put your agency&#39;s cash-flow problem in front of our forecasting team. Then the door shuts.&quot;
+  - Paragraph 2, regular: &quot;20 minutes on a call, live inside Acme Cashflow. Your next 90 days of cash on one screen. First come, first served, and a week only holds 40 slots.&quot;
+  - Paragraph 3, regular: &quot;You already know what the problem is. The only question is whether you keep guessing, or hand it to the tool 1,200 agencies already use.&quot;
+  - Paragraph 4, bold: &quot;Fourteen days. Then it&#39;s gone, and you&#39;re still guessing.&quot;
+Constraints: no other text, no logo, no emoji, no misspellings, no headline that is larger than the rest.</pre>
+      <ul class="refs"><li><img src="https://pub-9386975130c84779921f8ea9548c431c.r2.dev/ad-thumbnails/6aa668e859e959.92997941_1789290728.jpg" alt=""><span>image 1: original ad — layout reference only</span></li></ul>
       
     </div>
-    <ul class="msgs"><li class="w">63 words on the image: fine for a letter-style static, check legibility at phone size</li></ul>
+    
   </article><article class="variant">
-    <header><b>V2</b><span class="var">new hook, same layout</span><span class="lint warn">! 1 warning</span></header>
-    <div class="canvas mock" style="aspect-ratio:1024 / 1280;background:#F7F4EC;color:#111827">
-    <img class="mlogo" src="../../../brand-kits/acme-cashflow/assets/logo.png" alt="">
-    <div class="mtext">
-      <div class="mh" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">Payroll is next week. Here is how agency owners see it coming 90 days early.</div>
-      <div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">Acme Cashflow reads your invoices and bills and forecasts your cash 90 days ahead.</div><div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">Trusted by 1,200 agencies. Setup takes 2 minutes with QuickBooks or Xero.</div><div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">Know your runway before your accountant does.</div>
-    </div>
-    <div class="mspacer"></div>
-    <div class="mfoot"><span class="pill" style="background:#0F2A3D;color:#FFFFFF">Learn more</span></div>
-    <span class="tag">Brand mock · not generated</span>
+    <header><b>V2</b><span class="var">new hook, same look</span><span class="lint pass">✓ lint passed</span></header>
+    <div class="fid"><span>Visual <b>1:1</b></span><span>Copy <b>adapted</b></span><span>similarity <b>0%</b></span></div>
+    <div class="canvas faithful" style="aspect-ratio:1024 / 1024;background:#FFFFFF;color:#1B1D2A;text-align:center;font-family:Poppins, Inter, system-ui, sans-serif">
+    <div class="fbody"><div class="fb" style="font-weight:700;font-size:calc(3.30cqw);line-height:1.32;">Payroll is in two weeks. Do you know today whether the cash will be there?</div><div class="fb" style="font-weight:400;font-size:calc(3.30cqw);line-height:1.32;">Acme Cashflow reads your invoices and bills and forecasts your cash 90 days ahead.</div><div class="fb" style="font-weight:400;font-size:calc(3.30cqw);line-height:1.32;">Trusted by 1,200 agencies. Setup takes 2 minutes with QuickBooks or Xero.</div><div class="fb" style="font-weight:700;font-size:calc(3.30cqw);line-height:1.32;">Know your runway before your accountant does.</div></div>
+    <span class="tag">Mock · not generated</span>
   </div>
     <div class="copyblock">
       <div><label>Headline</label><p class="hl">Your cash, 90 days ahead</p></div>
-      <div><label>Primary text</label><p class="pt">Most agency owners check the bank balance the week payroll is due. 1,200 agencies use Acme Cashflow to see it 90 days earlier. Connect QuickBooks or Xero in 2 minutes.</p></div>
-      <div class="meta"><span>4:5 · 1024x1280</span><span>gpt-image-2.6-flare</span></div>
+      <div><label>Primary text</label><p class="pt">Most agency owners check the bank balance the week payroll is due. 1,200 agencies use Acme Cashflow to see it 90 days earlier.</p></div>
+      <div class="meta"><span>1:1 · 1024x1024</span><span>gpt-image-2.6-flare</span></div>
     </div>
     <div class="prompt">
       <div class="phead"><label>Prompt</label><button class="copy" data-target="p-0-V2">Copy prompt</button></div>
-      <pre id="p-0-V2">Use: Meta feed ad, 4:5, for Acme Cashflow. A letter-style static: only text, no photo.
-Reference images: image 1 = the brand logo, small and centered in the bottom 8%, unchanged.
-Scene: flat warm cream background #F7F4EC, generous margins.
-Layout: top 15% empty; opener 20%; body 20%; body 20%; closer 15%; logo bottom 10%.
-Text (render exactly, once each, centered, color #111827, no other text):
-  - Opener, bold: &quot;Payroll is next week. Here is how agency owners see it coming 90 days early.&quot;
-  - Body, regular: &quot;Acme Cashflow reads your invoices and bills and forecasts your cash 90 days ahead.&quot;
-  - Body, regular, &quot;1,200 agencies&quot; in bold: &quot;Trusted by 1,200 agencies. Setup takes 2 minutes with QuickBooks or Xero.&quot;
-  - Closer, bold, &quot;runway&quot; in green #19C37D: &quot;Know your runway before your accountant does.&quot;
-Style: geometric sans (Inter-like), calm personal-note look. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.
-Constraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.</pre>
-      <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 1: assets/logo.png</span></li></ul>
+      <pre id="p-0-V2">Use: Meta feed, 1:1, ad for Acme Cashflow. Recreate the look of image 1 one to one with new text.
+Reference images: image 1 = layout reference (the original ad): copy its layout, typography, spacing, text sizes and colors only; replace all text with the text below; do not copy any people, faces or logos from it.
+Scene: plain white background #FFFFFF and nothing else: no logo, no photo, no button, no border, no shadow.
+Layout: four centered paragraphs stacked in the middle of the canvas, equal gaps between paragraphs, side margins about 12%, square canvas like the original.
+Text (render exactly, once each, centered, color #1B1D2A, geometric sans like Poppins, ALL paragraphs the same font size; bold only by weight):
+  - Paragraph 1, bold: &quot;Payroll is in two weeks. Do you know today whether the cash will be there?&quot;
+  - Paragraph 2, regular: &quot;Acme Cashflow reads your invoices and bills and forecasts your cash 90 days ahead.&quot;
+  - Paragraph 3, regular: &quot;Trusted by 1,200 agencies. Setup takes 2 minutes with QuickBooks or Xero.&quot;
+  - Paragraph 4, bold: &quot;Know your runway before your accountant does.&quot;
+Constraints: no other text, no logo, no emoji, no misspellings, no headline that is larger than the rest.</pre>
+      <ul class="refs"><li><img src="https://pub-9386975130c84779921f8ea9548c431c.r2.dev/ad-thumbnails/6aa668e859e959.92997941_1789290728.jpg" alt=""><span>image 1: original ad — layout reference only</span></li></ul>
       
     </div>
-    <ul class="msgs"><li class="w">49 words on the image: fine for a letter-style static, check legibility at phone size</li></ul>
+    
   </article><article class="variant">
-    <header><b>V3</b><span class="var">same hook, product visual instead of text-only</span><span class="lint pass">✓ lint passed</span></header>
-    <div class="canvas mock" style="aspect-ratio:1024 / 1280;background:#F7F4EC;color:#111827">
-    <img class="mlogo" src="../../../brand-kits/acme-cashflow/assets/logo.png" alt="">
-    <div class="mtext">
-      <div class="mh" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">You already know which client pays late.</div>
-      <div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">See what it does to your cash, 90 days ahead.</div><div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">Book a free 20-minute audit</div>
-    </div>
-    <img class="mprod" src="../../../brand-kits/acme-cashflow/assets/product-dashboard.png" alt="">
-    <div class="mfoot"><span class="pill" style="background:#0F2A3D;color:#FFFFFF">Book now</span></div>
-    <span class="tag">Brand mock · not generated</span>
+    <header><b>V3</b><span class="var">9:16 story, same look and copy</span><span class="lint pass">✓ lint passed</span></header>
+    <div class="fid"><span>Visual <b>1:1</b></span><span>Copy <b>1:1</b></span><span>similarity <b>33%</b></span></div>
+    <div class="canvas faithful" style="aspect-ratio:1008 / 1792;background:#FFFFFF;color:#1B1D2A;text-align:center;font-family:Poppins, Inter, system-ui, sans-serif">
+    <div class="fbody"><div class="fb" style="font-weight:700;font-size:calc(3.30cqw);line-height:1.32;">For the next 14 days, you can put your agency&#39;s cash-flow problem in front of our forecasting team. Then the door shuts.</div><div class="fb" style="font-weight:400;font-size:calc(3.30cqw);line-height:1.32;">20 minutes on a call, live inside Acme Cashflow. Your next 90 days of cash on one screen. First come, first served, and a week only holds 40 slots.</div><div class="fb" style="font-weight:400;font-size:calc(3.30cqw);line-height:1.32;">You already know what the problem is. The only question is whether you keep guessing, or hand it to the tool 1,200 agencies already use.</div><div class="fb" style="font-weight:700;font-size:calc(3.30cqw);line-height:1.32;">Fourteen days. Then it&#39;s gone, and you&#39;re still guessing.</div></div>
+    <span class="tag">Mock · not generated</span>
   </div>
     <div class="copyblock">
-      <div><label>Headline</label><p class="hl">Free 20-minute cash-flow audit</p></div>
-      <div><label>Primary text</label><p class="pt">Acme Cashflow connects to QuickBooks or Xero and shows your agency&#39;s cash 90 days ahead. Book a free 20-minute cash-flow audit and see your next 90 days with us.</p></div>
-      <div class="meta"><span>4:5 · 1024x1280</span><span>gpt-image-2.6-flare</span></div>
+      <div><label>Headline</label><p class="hl">Book your cash-flow audit</p></div>
+      <div><label>Primary text</label><p class="pt">Our cash-flow audit opens for the next 14 days. A week only holds 40 slots.</p></div>
+      <div class="meta"><span>9:16 · 1008x1792</span><span>gpt-image-2.6-flare</span></div>
     </div>
     <div class="prompt">
       <div class="phead"><label>Prompt</label><button class="copy" data-target="p-0-V3">Copy prompt</button></div>
-      <pre id="p-0-V3">Use: Meta feed ad, 4:5, for Acme Cashflow.
-Reference images: image 1 = the product (laptop showing the Acme Cashflow dashboard): keep the screen, layout, colors and numbers exactly; image 2 = the brand logo, small top left, unchanged.
-Scene: warm cream studio surface #F7F4EC, soft daylight from the left, subtle shadow under the laptop, nothing else on the table.
-Layout: top 30% text; middle 55% the laptop from image 1, slightly angled; bottom 15% a pill-shaped label.
-Text (render exactly, once each, no other text):
-  - Headline, top, extra bold, color #111827: &quot;You already know which client pays late.&quot;
-  - Subline below it, regular, color #0F2A3D, &quot;90 days&quot; in green #19C37D: &quot;See what it does to your cash, 90 days ahead.&quot;
-  - Pill bottom center, fill #0F2A3D, white bold text: &quot;Book a free 20-minute audit&quot;
-Style: clean flat product photography, geometric sans (Inter-like). Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.
-Constraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.</pre>
-      <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/product-dashboard.png" alt=""><span>image 1: assets/product-dashboard.png</span></li><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 2: assets/logo.png</span></li></ul>
+      <pre id="p-0-V3">Use: Meta Stories/Reels, 9:16, ad for Acme Cashflow. Recreate the look of image 1 one to one with new text.
+Reference images: image 1 = layout reference (the original ad): copy its layout, typography, spacing, text sizes and colors only; replace all text with the text below; do not copy any people, faces or logos from it.
+Scene: plain white background #FFFFFF and nothing else: no logo, no photo, no button, no border, no shadow.
+Layout: four centered paragraphs stacked in the middle of the canvas, equal gaps between paragraphs, side margins about 12%, text block centered between 20% and 75% of the height (keep the top 14% and bottom 20% free for the Reels UI).
+Text (render exactly, once each, centered, color #1B1D2A, geometric sans like Poppins, ALL paragraphs the same font size; bold only by weight):
+  - Paragraph 1, bold: &quot;For the next 14 days, you can put your agency&#39;s cash-flow problem in front of our forecasting team. Then the door shuts.&quot;
+  - Paragraph 2, regular: &quot;20 minutes on a call, live inside Acme Cashflow. Your next 90 days of cash on one screen. First come, first served, and a week only holds 40 slots.&quot;
+  - Paragraph 3, regular: &quot;You already know what the problem is. The only question is whether you keep guessing, or hand it to the tool 1,200 agencies already use.&quot;
+  - Paragraph 4, bold: &quot;Fourteen days. Then it&#39;s gone, and you&#39;re still guessing.&quot;
+Constraints: no other text, no logo, no emoji, no misspellings, no headline that is larger than the rest.</pre>
+      <ul class="refs"><li><img src="https://pub-9386975130c84779921f8ea9548c431c.r2.dev/ad-thumbnails/6aa668e859e959.92997941_1789290728.jpg" alt=""><span>image 1: original ad — layout reference only</span></li></ul>
       
     </div>
     
@@ -228,61 +210,49 @@ Constraints: no other logos, no watermark, no text other than listed, no misspel
       </article>
       <article class="card">
         <h3>Creative DNA</h3>
-        <dl class="dna"><dt>Angle</dt><dd>identity callout plus a personal invitation to an exclusive event</dd><dt>Hook pattern</dt><dd>callout (names the buyer by revenue and by their constraint)</dd><dt>Awareness</dt><dd>problem</dd><dt>Format</dt><dd>static with event title and highlight box</dd><dt>Typography</dt><dd>geometric sans, extra bold title, bold keywords inside regular sentences</dd><dt>Subject</dt><dd>none in the text variant; other visual tests add a founder photo</dd><dt>Proof device</dt><dd>exclusivity (only owners above a revenue line are invited)</dd><dt>Offer</dt><dd>invitation to a workshop</dd><dt>CTA</dt><dd>Learn more</dd></dl>
-        <div class="zones"><div class="zone" style="flex:30"><b>event title</b><span>3 lines, condensed extra bold, white</span></div><div class="zone" style="flex:25"><b>callout box</b><span>white rounded box, bold callout</span></div><div class="zone" style="flex:25"><b>invitation</b><span>2 lines, white, key words bold</span></div><div class="zone" style="flex:20"><b>bottom</b><span>empty gradient</span></div></div>
-        <div class="pal"><span class="sw" title="background gradient"><i style="background:#0A2A8C"></i>background gradient</span><span class="sw" title="title and invitation"><i style="background:#FFFFFF"></i>title and invitation</span><span class="sw" title="highlight box"><i style="background:#FFFFFF"></i>highlight box</span><span class="sw" title="box text"><i style="background:#111111"></i>box text</span></div>
+        <dl class="dna"><dt>Angle</dt><dd>identity callout plus a personal invitation to an exclusive event</dd><dt>Hook pattern</dt><dd>callout (names the buyer by revenue)</dd><dt>Awareness</dt><dd>problem</dd><dt>Format</dt><dd>static: callout on top, speaker photo, stacked event title</dd><dt>Typography</dt><dd>geometric sans (Poppins-like); callout regular with bold keywords; title extra bold, stacked</dd><dt>Subject</dt><dd>the founder speaking into a podcast microphone, stage light</dd><dt>Proof device</dt><dd>exclusivity: only owners above a revenue line are invited</dd><dt>Offer</dt><dd>invitation to a workshop</dd><dt>CTA</dt><dd>Learn more</dd></dl>
+        <div class="zones"><div class="zone" style="flex:30"><b>callout</b><span>3 lines centered, white, keywords bold</span></div><div class="zone" style="flex:45"><b>subject</b><span>speaker at a microphone, center-right, stage light</span></div><div class="zone" style="flex:25"><b>title</b><span>bottom-left: place + year very large, event name smaller</span></div></div>
+        <div class="pal"><span class="sw" title="background top"><i style="background:#0B0F1A"></i>background top</span><span class="sw" title="glow bottom-left"><i style="background:#36C3E0"></i>glow bottom-left</span><span class="sw" title="mid blue"><i style="background:#1C4E80"></i>mid blue</span><span class="sw" title="text"><i style="background:#FFFFFF"></i>text</span></div>
         
       </article>
       <article class="card why">
         <h3>Why it works</h3>
-        <ol><li><p>The copy is the proven part: the advertiser kept the same copy and tested it with 12 different visuals.</p><code>same_copy_variants 11 (visual_tests 12)</code></li><li><p>It kept earning budget for 10 weeks and was relaunched under a second ad ID.</p><code>days_live 70 · relaunched copies 2</code></li><li><p>Budget share: far above the advertiser&#39;s typical ad.</p><code>spend_rank 4 · 13.2x advertiser median</code></li></ol>
+        <ol><li><p>The copy is the proven part: the advertiser kept this copy and tested it with 12 different visuals.</p><code>same_copy_variants 11 (visual_tests 12)</code></li><li><p>It kept earning budget for 10 weeks and was relaunched under a second ad ID.</p><code>days_live 70 · relaunched copies 2</code></li><li><p>Budget share far above the advertiser&#39;s typical ad.</p><code>spend_rank 4 · 13.2x advertiser median</code></li></ol>
       </article>
     </div>
-    <details class="transfer"><summary>Transfer map · 5 elements</summary><table><thead><tr><th>Element</th><th>Original</th><th>Acme Cashflow</th><th>Action</th></tr></thead><tbody><tr><td>callout</td><td>owner above a revenue line whose constraint is marketing</td><td>owner of a 5 to 50 person agency whose constraint is late-paying clients</td><td><span class="act keep">keep structure</span></td></tr><tr><td>event title</td><td>city + year + workshop name</td><td>THE 90-DAY CASH AUDIT</td><td><span class="act replace">replace</span></td></tr><tr><td>invitation</td><td>invitation to an in-person workshop</td><td>invitation to a free 20-minute cash-flow audit</td><td><span class="act replace">replace</span></td></tr><tr><td>palette</td><td>royal blue gradient, white</td><td>navy #0F2A3D gradient, green #19C37D, cream box #F7F4EC</td><td><span class="act replace">replace</span></td></tr><tr><td>visual test</td><td>founder photos vs text-only</td><td>product dashboard vs text-only (no people in the kit)</td><td><span class="act replace">replace</span></td></tr></tbody></table></details>
+    <details class="transfer"><summary>Transfer map · 5 elements</summary><table><thead><tr><th>Element</th><th>Original</th><th>Acme Cashflow</th><th>Action</th></tr></thead><tbody><tr><td>look</td><td>dark stage, cyan glow, white type</td><td>identical look (V1, V2), Acme navy/green (V3)</td><td><span class="act keep">keep structure</span></td></tr><tr><td>callout</td><td>business owner doing a revenue figure</td><td>agency owner with 5 to 50 people</td><td><span class="act replace">replace</span></td></tr><tr><td>offer</td><td>workshop in a city</td><td>free Cash-Flow Audit online</td><td><span class="act replace">replace</span></td></tr><tr><td>subject</td><td>founder at a microphone</td><td>the Acme founder at a podcast microphone (V1, V2); the dashboard laptop in the brand look (V3)</td><td><span class="act replace">replace</span></td></tr><tr><td>title</td><td>city + year / event name</td><td>14 DAYS / CASH-FLOW AUDIT</td><td><span class="act replace">replace</span></td></tr></tbody></table></details>
     <div class="variants"><article class="variant">
-    <header><b>V1</b><span class="var">closest structural transfer</span><span class="lint warn">! 1 warning</span></header>
-    <div class="canvas mock" style="aspect-ratio:1024 / 1280;background:#0F2A3D;color:#FFFFFF">
-    <img class="mlogo" src="../../../brand-kits/acme-cashflow/assets/logo.png" alt="" style="background:#fff;border-radius:6px;padding:4px">
-    <div class="mtext">
-      <div class="mh" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">THE 90-DAY CASH AUDIT</div>
-      <div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">If you run an agency with 5 to 50 people and late payers decide your month…</div><div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">We want to invite you to a free 20-minute cash-flow audit.</div>
-    </div>
-    <div class="mspacer"></div>
-    <div class="mfoot"><span class="pill" style="background:#19C37D;color:#FFFFFF">Book now</span></div>
-    <span class="tag">Brand mock · not generated</span>
-  </div>
+    <header><b>V1</b><span class="var">1:1 remix (look, elements and copy)</span><span class="lint pass">✓ lint passed</span></header>
+    <div class="fid"><span>Visual <b>1:1</b></span><span>Copy <b>1:1</b></span><span>similarity <b>20%</b></span></div>
+    <div class="canvas gen" style="aspect-ratio:1024 / 1280"><img src="out/remix1-v1-20261211-212646-1.png" alt="Generated V1" loading="lazy"><span class="tag">Generated</span></div>
     <div class="copyblock">
       <div><label>Headline</label><p class="hl">Free 20-minute cash-flow audit</p></div>
-      <div><label>Primary text</label><p class="pt">If late payments decide how your month goes, we would like to show you your next 90 days. Book a free 20-minute cash-flow audit with the Acme Cashflow team.</p></div>
+      <div><label>Primary text</label><p class="pt">If late payments decide how your month goes, we want to show you your next 90 days. Book a free 20-minute cash-flow audit.</p></div>
       <div class="meta"><span>4:5 · 1024x1280</span><span>gpt-image-2.6-flare</span></div>
     </div>
     <div class="prompt">
       <div class="phead"><label>Prompt</label><button class="copy" data-target="p-1-V1">Copy prompt</button></div>
-      <pre id="p-1-V1">Use: Meta feed ad, 4:5, for Acme Cashflow.
-Reference images: image 1 = the brand logo, small, bottom center, unchanged.
-Scene: smooth vertical gradient from deep navy #0F2A3D at the top to a slightly lighter navy at the bottom, subtle soft glow behind the title.
-Layout: top 30% title; 25% rounded highlight box; 25% invitation; bottom 20% logo on the gradient.
+      <pre id="p-1-V1">Use: Meta feed ad, 4:5, for Acme Cashflow. Recreate the look of image 2 one to one with new content.
+Reference images: image 1 = the Acme Cashflow logo: print it small on the founder&#39;s t-shirt chest exactly as given (green chart mark + wordmark), nothing else on the shirt; image 2 = layout reference (the original ad): copy its layout, typography, spacing, text sizes, colors and lighting only; replace all text with the text below; keep the person&#39;s position, pose and framing but show a completely different person (described below); do not copy the face, hair, beard, clothing or logos of the person in image 2.
+Scene: dark stage background #0B0F1A at the top fading into a cyan glow #36C3E0 at the bottom-left, deep blue #1C4E80 in between, one soft light streak on the left like the original, cinematic stage light.
+Subject: the Acme Cashflow founder: a woman in her late 30s with shoulder-length dark brown hair, a navy overshirt over a plain white t-shirt with the logo from image 1, warm confident expression, speaking into a podcast microphone on a desk arm, seen from the side, center-right, same size and position as the speaker in image 2, one hand mid-gesture. Realistic photo, natural skin texture.
+Layout: top 30% the callout, centered; center-right the speaker; bottom-left a stacked title of two lines.
 Text (render exactly, once each, no other text):
-  - Title, 3 lines, condensed extra bold, white, &quot;90-DAY&quot; in green #19C37D: &quot;THE 90-DAY CASH AUDIT&quot;
-  - Highlight box, warm cream #F7F4EC rounded rectangle, bold text #111827: &quot;If you run an agency with 5 to 50 people and late payers decide your month…&quot;
-  - Invitation, white, &quot;free 20-minute cash-flow audit&quot; in bold: &quot;We want to invite you to a free 20-minute cash-flow audit.&quot;
-Style: geometric sans (Inter-like), crisp vector look. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.
-Constraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.</pre>
-      <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 1: assets/logo.png</span></li></ul>
+  - Callout, centered, white, regular with &quot;agency owner&quot; and &quot;free Cash-Flow Audit&quot; bold: &quot;If you&#39;re an agency owner with 5 to 50 people, we want to invite you to our free Cash-Flow Audit online.&quot;
+  - Title line 1, bottom-left, very large, extra bold, white: &quot;14 DAYS&quot;
+  - Title line 2, below it, smaller, extra bold, uppercase, white: &quot;CASH-FLOW AUDIT&quot;
+Style: geometric sans (Poppins-like), realistic event photography with a soft lens glow.
+Constraints: no other logos, no watermark, no misspellings.</pre>
+      <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 1: assets/logo.png</span></li><li><img src="https://pub-9386975130c84779921f8ea9548c431c.r2.dev/ad-thumbnails/6ac5c55f0c1389.10790623_1791346015.jpg" alt=""><span>image 2: original ad — layout reference only</span></li></ul>
       
     </div>
-    <ul class="msgs"><li class="w">34 words on the image: fine for a letter-style static, check legibility at phone size</li></ul>
+    
   </article><article class="variant">
-    <header><b>V2</b><span class="var">new hook (outcome instead of identity callout), same layout</span><span class="lint pass">✓ lint passed</span></header>
-    <div class="canvas mock" style="aspect-ratio:1024 / 1280;background:#0F2A3D;color:#FFFFFF">
-    <img class="mlogo" src="../../../brand-kits/acme-cashflow/assets/logo.png" alt="" style="background:#fff;border-radius:6px;padding:4px">
-    <div class="mtext">
-      <div class="mh" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">THE 90-DAY CASH AUDIT</div>
-      <div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">Hire your next person without checking the bank balance first.</div><div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">Book a free 20-minute cash-flow audit with our team.</div>
-    </div>
-    <div class="mspacer"></div>
-    <div class="mfoot"><span class="pill" style="background:#19C37D;color:#FFFFFF">Book now</span></div>
-    <span class="tag">Brand mock · not generated</span>
+    <header><b>V2</b><span class="var">new hook, same look</span><span class="lint pass">✓ lint passed</span></header>
+    <div class="fid"><span>Visual <b>1:1</b></span><span>Copy <b>adapted</b></span><span>similarity <b>0%</b></span></div>
+    <div class="canvas faithful" style="aspect-ratio:1024 / 1280;background:linear-gradient(180deg, #0B0F1A, #1C6E8C);color:#FFFFFF;text-align:center;font-family:Poppins, Inter, system-ui, sans-serif">
+    <div class="fbody"><div class="fb" style="font-weight:400;font-size:calc(4.29cqw);line-height:1.32;">Hire your next person without checking the bank balance first.</div><div class="fb fmock" style="text-align:right;">[founder at a podcast microphone]</div><div class="fb" style="text-align:left;font-weight:900;font-size:calc(7.92cqw);line-height:1.02;">14 DAYS</div><div class="fb" style="text-align:left;font-weight:900;font-size:calc(4.29cqw);line-height:1.32;">CASH-FLOW AUDIT</div></div>
+    <span class="tag">Mock · not generated</span>
   </div>
     <div class="copyblock">
       <div><label>Headline</label><p class="hl">Hire without the guesswork</p></div>
@@ -291,48 +261,45 @@ Constraints: no other logos, no watermark, no text other than listed, no misspel
     </div>
     <div class="prompt">
       <div class="phead"><label>Prompt</label><button class="copy" data-target="p-1-V2">Copy prompt</button></div>
-      <pre id="p-1-V2">Use: Meta feed ad, 4:5, for Acme Cashflow.
-Reference images: image 1 = the brand logo, small, bottom center, unchanged.
-Scene: vertical gradient from deep navy #0F2A3D to a slightly lighter navy, soft glow behind the title.
-Layout: top 30% title; 25% highlight box; 25% invitation; bottom 20% logo.
+      <pre id="p-1-V2">Use: Meta feed ad, 4:5, for Acme Cashflow. Recreate the look of image 2 one to one with new content.
+Reference images: image 1 = the Acme Cashflow logo: print it small on the founder&#39;s t-shirt chest exactly as given (green chart mark + wordmark), nothing else on the shirt; image 2 = layout reference (the original ad): copy its layout, typography, spacing, text sizes, colors and lighting only; replace all text with the text below; keep the person&#39;s position, pose and framing but show a completely different person (described below); do not copy the face, hair, beard, clothing or logos of the person in image 2.
+Scene: dark stage background #0B0F1A at the top fading into a cyan glow #36C3E0 at the bottom-left, deep blue #1C4E80 in between, one soft light streak on the left like the original, cinematic stage light.
+Subject: the Acme Cashflow founder: a woman in her late 30s with shoulder-length dark brown hair, a navy overshirt over a plain white t-shirt with the logo from image 1, warm confident expression, speaking into a podcast microphone on a desk arm, seen from the side, center-right, same size and position as the speaker in image 2, one hand mid-gesture. Realistic photo, natural skin texture.
+Layout: top 30% the callout, centered; center-right the speaker; bottom-left a stacked title of two lines.
 Text (render exactly, once each, no other text):
-  - Title, condensed extra bold, white, &quot;90-DAY&quot; in green #19C37D: &quot;THE 90-DAY CASH AUDIT&quot;
-  - Highlight box, cream #F7F4EC, bold #111827: &quot;Hire your next person without checking the bank balance first.&quot;
-  - Invitation, white: &quot;Book a free 20-minute cash-flow audit with our team.&quot;
-Style: geometric sans (Inter-like), crisp vector look. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.
-Constraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.</pre>
-      <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 1: assets/logo.png</span></li></ul>
+  - Callout, centered, white, regular with &quot;next person&quot; bold: &quot;Hire your next person without checking the bank balance first.&quot;
+  - Title line 1, bottom-left, very large, extra bold, white: &quot;14 DAYS&quot;
+  - Title line 2, below it, smaller, extra bold, uppercase, white: &quot;CASH-FLOW AUDIT&quot;
+Style: geometric sans (Poppins-like), realistic event photography with a soft lens glow.
+Constraints: no other logos, no watermark, no misspellings.</pre>
+      <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 1: assets/logo.png</span></li><li><img src="https://pub-9386975130c84779921f8ea9548c431c.r2.dev/ad-thumbnails/6ac5c55f0c1389.10790623_1791346015.jpg" alt=""><span>image 2: original ad — layout reference only</span></li></ul>
       
     </div>
     
   </article><article class="variant">
-    <header><b>V3</b><span class="var">same hook, product visual (mirrors the advertiser&#39;s visual test)</span><span class="lint pass">✓ lint passed</span></header>
-    <div class="canvas mock" style="aspect-ratio:1024 / 1280;background:#0F2A3D;color:#FFFFFF">
-    <img class="mlogo" src="../../../brand-kits/acme-cashflow/assets/logo.png" alt="" style="background:#fff;border-radius:6px;padding:4px">
-    <div class="mtext">
-      <div class="mh" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">If you run an agency with 5 to 50 people and late payers decide your month…</div>
-      <div class="mp" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">See your next 90 days in a free 20-minute audit.</div>
-    </div>
-    <img class="mprod" src="../../../brand-kits/acme-cashflow/assets/product-dashboard.png" alt="">
-    <div class="mfoot"><span class="pill" style="background:#19C37D;color:#FFFFFF">Book now</span></div>
-    <span class="tag">Brand mock · not generated</span>
+    <header><b>V3</b><span class="var">brand look, same copy</span><span class="lint pass">✓ lint passed</span></header>
+    <div class="fid"><span>Visual <b>brand</b></span><span>Copy <b>1:1</b></span><span>similarity <b>20%</b></span></div>
+    <div class="canvas faithful" style="aspect-ratio:1024 / 1280;background:linear-gradient(180deg, #0F2A3D, #12543F);color:#FFFFFF;text-align:center;font-family:Poppins, Inter, system-ui, sans-serif">
+    <img class="flogo" src="../../../brand-kits/acme-cashflow/assets/logo.png" alt="" style="background:#fff;border-radius:1.5cqw;padding:1cqw 2cqw"><div class="fbody"><div class="fb" style="font-weight:400;font-size:calc(4.29cqw);line-height:1.32;">If you&#39;re an agency owner with 5 to 50 people, we want to invite you to our free Cash-Flow Audit online.</div><img class="fprod" src="../../../brand-kits/acme-cashflow/assets/product-dashboard.png" alt="" style=""><div class="fb" style="text-align:left;font-weight:900;font-size:calc(7.92cqw);line-height:1.02;color:#19C37D;">14 DAYS</div><div class="fb" style="text-align:left;font-weight:900;font-size:calc(4.29cqw);line-height:1.32;">CASH-FLOW AUDIT</div></div>
+    <span class="tag">Mock · not generated</span>
   </div>
     <div class="copyblock">
-      <div><label>Headline</label><p class="hl">See your next 90 days</p></div>
-      <div><label>Primary text</label><p class="pt">Acme Cashflow connects to QuickBooks or Xero and forecasts your agency&#39;s cash 90 days ahead. Book a free 20-minute cash-flow audit.</p></div>
+      <div><label>Headline</label><p class="hl">Free 20-minute cash-flow audit</p></div>
+      <div><label>Primary text</label><p class="pt">If late payments decide how your month goes, we want to show you your next 90 days. Book a free 20-minute cash-flow audit.</p></div>
       <div class="meta"><span>4:5 · 1024x1280</span><span>gpt-image-2.6-flare</span></div>
     </div>
     <div class="prompt">
       <div class="phead"><label>Prompt</label><button class="copy" data-target="p-1-V3">Copy prompt</button></div>
-      <pre id="p-1-V3">Use: Meta feed ad, 4:5, for Acme Cashflow.
-Reference images: image 1 = the product (laptop with the Acme Cashflow dashboard), keep screen content, colors and numbers exactly; image 2 = the brand logo, small top left, unchanged.
-Scene: deep navy #0F2A3D backdrop with a soft spotlight; the laptop from image 1 stands on a warm cream #F7F4EC surface in the lower half.
-Layout: top 35% highlight box with the callout; middle-to-bottom 50% the laptop; bottom 15% one line of text.
+      <pre id="p-1-V3">Use: Meta feed ad, 4:5, for Acme Cashflow, in the Acme brand look.
+Reference images: image 1 = the product (laptop with the Acme Cashflow dashboard): keep the screen, colors and numbers exactly; image 2 = the brand logo, small, top center, unchanged.
+Scene: deep navy #0F2A3D background fading into a soft green glow #19C37D at the bottom-left, warm cream #F7F4EC highlights. No people.
+Layout: top 30% the callout, centered; middle-right the laptop from image 1; bottom-left a stacked title of two lines.
 Text (render exactly, once each, no other text):
-  - Highlight box, cream #F7F4EC rounded rectangle, bold #111827: &quot;If you run an agency with 5 to 50 people and late payers decide your month…&quot;
-  - Bottom line, white, &quot;90 days&quot; in green #19C37D: &quot;See your next 90 days in a free 20-minute audit.&quot;
-Style: premium product photography, geometric sans (Inter-like). Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.
-Constraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.</pre>
+  - Callout, centered, white, regular with &quot;agency owner&quot; and &quot;free Cash-Flow Audit&quot; bold: &quot;If you&#39;re an agency owner with 5 to 50 people, we want to invite you to our free Cash-Flow Audit online.&quot;
+  - Title line 1, bottom-left, very large, extra bold, green #19C37D: &quot;14 DAYS&quot;
+  - Title line 2, below it, smaller, extra bold, uppercase, white: &quot;CASH-FLOW AUDIT&quot;
+Style: geometric sans (Inter-like), calm, premium.
+Constraints: no people, no other logos, no watermark, no misspellings, dashboard numbers unchanged.</pre>
       <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/product-dashboard.png" alt=""><span>image 1: assets/product-dashboard.png</span></li><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 2: assets/logo.png</span></li></ul>
       
     </div>
@@ -357,8 +324,8 @@ Constraints: no other logos, no watermark, no text other than listed, no misspel
       </article>
       <article class="card">
         <h3>Creative DNA</h3>
-        <dl class="dna"><dt>Angle</dt><dd>a free, valuable resource from an authority, framed as news</dd><dt>Hook pattern</dt><dd>news headline caption (&quot;founder launched …&quot;)</dd><dt>Awareness</dt><dd>solution</dd><dt>Format</dt><dd>static: product mockup + person + bottom caption</dd><dt>Typography</dt><dd>condensed extra bold uppercase caption (news/meme style)</dd><dt>Subject</dt><dd>resource mockup next to the founder, waist-up, looking at camera</dd><dt>Proof device</dt><dd>big number + authority</dd><dt>Offer</dt><dd>free download, then an upsell to a workshop</dd><dt>CTA</dt><dd>See details</dd></dl>
-        <div class="zones"><div class="zone" style="flex:65"><b>visual</b><span>resource mockup left 60%, person right 40%</span></div><div class="zone" style="flex:35"><b>caption</b><span>4 lines, condensed extra bold uppercase, white on dark fade</span></div></div>
+        <dl class="dna"><dt>Angle</dt><dd>a free, valuable resource from an authority, framed as news</dd><dt>Hook pattern</dt><dd>news headline caption</dd><dt>Awareness</dt><dd>solution</dd><dt>Format</dt><dd>static: resource mockup + person + bottom caption</dd><dt>Typography</dt><dd>condensed extra bold uppercase caption (news/meme style)</dd><dt>Subject</dt><dd>resource mockup next to the founder, waist-up, looking at camera</dd><dt>Proof device</dt><dd>big number + authority</dd><dt>Offer</dt><dd>free download, then an upsell to a workshop</dd><dt>CTA</dt><dd>See details</dd></dl>
+        <div class="zones"><div class="zone" style="flex:65"><b>visual</b><span>resource mockup left 60%, person right 40%</span></div><div class="zone" style="flex:35"><b>caption</b><span>4 lines, condensed extra bold uppercase, white on a dark fade, last line smaller</span></div></div>
         <div class="pal"><span class="sw" title="caption background"><i style="background:#000000"></i>caption background</span><span class="sw" title="caption text"><i style="background:#FFFFFF"></i>caption text</span><span class="sw" title="mockup"><i style="background:#1F1B4D"></i>mockup</span><span class="sw" title="accent"><i style="background:#7B5CFF"></i>accent</span></div>
         
       </article>
@@ -367,110 +334,101 @@ Constraints: no other logos, no watermark, no text other than listed, no misspel
         <ol><li><p>News-style caption reads like content, not an ad: it ran for 9 weeks.</p><code>days_live 63 · long_runner</code></li><li><p>The copy was the constant across 8 visuals: the free-resource offer is what earned the budget.</p><code>same_copy_variants 7 (visual_tests 8)</code></li><li><p>Budget share far above the advertiser&#39;s median.</p><code>12.6x advertiser median · top_decile</code></li></ol>
       </article>
     </div>
-    <details class="transfer"><summary>Transfer map · 4 elements</summary><table><thead><tr><th>Element</th><th>Original</th><th>Acme Cashflow</th><th>Action</th></tr></thead><tbody><tr><td>caption</td><td>news headline about a founder&#39;s launch with a big number</td><td>news headline about agencies using the 90-day forecast, with the proven 1,200 number</td><td><span class="act keep">keep structure</span></td></tr><tr><td>mockup</td><td>ebook cover</td><td>the Acme Cashflow dashboard on a laptop (kit image 1)</td><td><span class="act replace">replace</span></td></tr><tr><td>person</td><td>founder photo</td><td>none (people not allowed in the kit)</td><td><span class="act drop">drop</span></td></tr><tr><td>offer</td><td>free download</td><td>free 20-minute cash-flow audit</td><td><span class="act replace">replace</span></td></tr></tbody></table></details>
+    <details class="transfer"><summary>Transfer map · 4 elements</summary><table><thead><tr><th>Element</th><th>Original</th><th>Acme Cashflow</th><th>Action</th></tr></thead><tbody><tr><td>caption</td><td>WHO LAUNCHED WHAT + a big proof number</td><td>ACME CASHFLOW FOUNDER LAUNCHED FREE EBOOK + founder proof (40-person agency)</td><td><span class="act keep">keep structure</span></td></tr><tr><td>mockup</td><td>ebook cover</td><td>Acme&#39;s own ebook cover (V1, V2); the dashboard laptop in the brand look (V3)</td><td><span class="act replace">replace</span></td></tr><tr><td>person</td><td>founder photo</td><td>the Acme founder, a different person (V1, V2); none in V3</td><td><span class="act replace">replace</span></td></tr><tr><td>look</td><td>black caption fade, white condensed type</td><td>identical (V1, V2), Acme navy band (V3)</td><td><span class="act keep">keep structure</span></td></tr></tbody></table></details>
     <div class="variants"><article class="variant">
-    <header><b>V1</b><span class="var">closest structural transfer</span><span class="lint pass">✓ lint passed</span></header>
-    <div class="canvas mock" style="aspect-ratio:1024 / 1280;background:#F7F4EC;color:#111827">
-    <img class="mlogo" src="../../../brand-kits/acme-cashflow/assets/logo.png" alt="">
-    <div class="mtext">
-      <div class="mh" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">1,200 AGENCIES NOW SEE THEIR CASH 90 DAYS AHEAD</div>
-      
-    </div>
-    <img class="mprod" src="../../../brand-kits/acme-cashflow/assets/product-dashboard.png" alt="">
-    <div class="mfoot"><span class="pill" style="background:#0F2A3D;color:#FFFFFF">Learn more</span></div>
-    <span class="tag">Brand mock · not generated</span>
-  </div>
+    <header><b>V1</b><span class="var">1:1 remix (look, elements and copy)</span><span class="lint pass">✓ lint passed</span></header>
+    <div class="fid"><span>Visual <b>1:1</b></span><span>Copy <b>1:1</b></span><span>similarity <b>0%</b></span></div>
+    <div class="canvas gen" style="aspect-ratio:1024 / 1136"><img src="out/remix2-v1-20261211-212645-1.png" alt="Generated V1" loading="lazy"><span class="tag">Generated</span></div>
     <div class="copyblock">
-      <div><label>Headline</label><p class="hl">Free 20-minute cash-flow audit</p></div>
-      <div><label>Primary text</label><p class="pt">Agency owners: see the next 90 days of cash before payroll week. Acme Cashflow connects to QuickBooks or Xero in 2 minutes. Book a free 20-minute cash-flow audit.</p></div>
-      <div class="meta"><span>4:5 · 1024x1280</span><span>gpt-image-2.6-flare</span></div>
+      <div><label>Headline</label><p class="hl">Free ebook: The 90-Day Cash-Flow Playbook</p></div>
+      <div><label>Primary text</label><p class="pt">Our founder ran a 40-person agency. Now the 7 cash-flow forecast templates she built are a free ebook: The 90-Day Cash-Flow Playbook.</p></div>
+      <div class="meta"><span>9:10 · 1024x1136</span><span>gpt-image-2.6-flare</span></div>
     </div>
     <div class="prompt">
       <div class="phead"><label>Prompt</label><button class="copy" data-target="p-2-V1">Copy prompt</button></div>
-      <pre id="p-2-V1">Use: Meta feed ad, 4:5, for Acme Cashflow, news-style caption format.
-Reference images: image 1 = the product (laptop with the Acme Cashflow dashboard), keep screen content, colors and numbers exactly; image 2 = the brand logo, small top right, unchanged.
-Scene: warm cream #F7F4EC studio backdrop, the laptop from image 1 large and slightly angled, soft daylight.
-Layout: top 65% the laptop; bottom 35% a solid deep navy #0F2A3D band with the caption.
-Text (render exactly, once, no other text):
-  - Caption in the bottom band, 3 lines, condensed extra bold uppercase, white, &quot;1,200 AGENCIES&quot; in green #19C37D: &quot;1,200 AGENCIES NOW SEE THEIR CASH 90 DAYS AHEAD&quot;
-Style: bold news-headline look, high contrast, geometric condensed sans. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.
-Constraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.</pre>
-      <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/product-dashboard.png" alt=""><span>image 1: assets/product-dashboard.png</span></li><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 2: assets/logo.png</span></li></ul>
+      <pre id="p-2-V1">Use: Meta feed ad, 9:10 (1024x1136), for Acme Cashflow, news-caption format. Recreate the look of image 2 one to one with new content.
+Reference images: image 1 = the Acme Cashflow logo: print it small on the founder&#39;s t-shirt chest exactly as given (green chart mark + wordmark), nothing else on the shirt; image 2 = layout reference (the original ad): copy its layout, typography, spacing, text sizes, colors and lighting only; replace all text with the text below; keep the person&#39;s position, pose and framing but show a completely different person (described below); do not copy the face, hair, beard, clothing or logos of the person in image 2.
+Scene: bright studio light on a light grey backdrop like the original; a black fade #000000 over the bottom 35% for the caption.
+Subject 1 (left 60%): a hardcover ebook standing upright, slightly angled, same size and position as the book in image 2. Cover: deep blue-violet #1F1B4D with the title in white and violet #7B5CFF, big number first; the lower half of the cover shows a modern office building with the sign &quot;ACME CASHFLOW&quot;; the spine repeats the title exactly: &quot;7 CASH-FLOW FORECAST TEMPLATES&quot; (FORECAST is spelled F-O-R-E-C-A-S-T).
+Subject 2 (right 40%): the Acme Cashflow founder: a woman in her late 30s with shoulder-length dark brown hair, a navy overshirt over a plain white t-shirt with the logo from image 1, warm confident expression, standing waist-up next to the book, arms relaxed, looking at the camera. Realistic photo, natural skin texture.
+Text (render exactly, once each, no other text):
+  - Book cover title, 3 lines, extra bold: &quot;7 CASH-FLOW FORECAST TEMPLATES&quot;
+  - Building sign on the cover: &quot;ACME CASHFLOW&quot;
+  - Caption lines 1-3, bottom, condensed extra bold uppercase, white, centered: &quot;ACME CASHFLOW FOUNDER LAUNCHED FREE EBOOK WITH 7 CASH-FLOW TEMPLATES&quot;
+  - Caption line 4, smaller, condensed extra bold uppercase, white: &quot;SHE USED TO RUN A 40-PERSON AGENCY&quot;
+Style: bold news-headline look, high contrast, realistic product and portrait photography.
+Constraints: no other logos, no watermark, no misspellings.</pre>
+      <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 1: assets/logo.png</span></li><li><img src="https://pub-9386975130c84779921f8ea9548c431c.r2.dev/ad-thumbnails/6ac5c88f8dc305.86960603_1791346831.jpg" alt=""><span>image 2: original ad — layout reference only</span></li></ul>
       
     </div>
     
   </article><article class="variant">
-    <header><b>V2</b><span class="var">new hook (setup speed instead of adoption)</span><span class="lint pass">✓ lint passed</span></header>
-    <div class="canvas mock" style="aspect-ratio:1024 / 1280;background:#F7F4EC;color:#111827">
-    <img class="mlogo" src="../../../brand-kits/acme-cashflow/assets/logo.png" alt="">
-    <div class="mtext">
-      <div class="mh" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">THE CASH-FLOW TOOL AGENCIES SET UP IN 2 MINUTES</div>
-      
-    </div>
-    <img class="mprod" src="../../../brand-kits/acme-cashflow/assets/product-dashboard.png" alt="">
-    <div class="mfoot"><span class="pill" style="background:#0F2A3D;color:#FFFFFF">Learn more</span></div>
-    <span class="tag">Brand mock · not generated</span>
+    <header><b>V2</b><span class="var">new hook, same look</span><span class="lint pass">✓ lint passed</span></header>
+    <div class="fid"><span>Visual <b>1:1</b></span><span>Copy <b>adapted</b></span><span>similarity <b>0%</b></span></div>
+    <div class="canvas faithful" style="aspect-ratio:1024 / 1136;background:linear-gradient(180deg, #E9E6F2, #000000);color:#FFFFFF;text-align:center;font-family:Poppins, Inter, system-ui, sans-serif">
+    <div class="fbody"><div class="fb" style="text-align:left;font-weight:900;font-size:calc(4.29cqw);line-height:1.32;color:#FFFFFF;background:#1F1B4D;padding:2.5cqw 3cqw;border-radius:2cqw;">7 CASH-FLOW FORECAST TEMPLATES</div><div class="fb fmock" style="text-align:right;">[founder next to the book]</div><div class="fspace"></div><div class="fb" style="font-weight:900;font-size:calc(5.77cqw);line-height:1.02;text-transform:uppercase;">THE FREE PLAYBOOK AGENCIES USE TO SEE THEIR CASH 90 DAYS AHEAD</div><div class="fb" style="font-weight:900;font-size:calc(4.29cqw);line-height:1.32;text-transform:uppercase;">BUILT BY A FORMER 40-PERSON AGENCY OWNER</div></div>
+    <span class="tag">Mock · not generated</span>
   </div>
     <div class="copyblock">
-      <div><label>Headline</label><p class="hl">Set up in 2 minutes</p></div>
-      <div><label>Primary text</label><p class="pt">Connect QuickBooks or Xero in 2 minutes and see your agency&#39;s cash 90 days ahead. Book a free 20-minute cash-flow audit to walk through it with us.</p></div>
-      <div class="meta"><span>4:5 · 1024x1280</span><span>gpt-image-2.6-flare</span></div>
+      <div><label>Headline</label><p class="hl">The 90-Day Cash-Flow Playbook</p></div>
+      <div><label>Primary text</label><p class="pt">7 cash-flow forecast templates in one free ebook, built by a former 40-person agency owner. See your cash 90 days ahead.</p></div>
+      <div class="meta"><span>9:10 · 1024x1136</span><span>gpt-image-2.6-flare</span></div>
     </div>
     <div class="prompt">
       <div class="phead"><label>Prompt</label><button class="copy" data-target="p-2-V2">Copy prompt</button></div>
-      <pre id="p-2-V2">Use: Meta feed ad, 4:5, for Acme Cashflow, news-style caption format.
-Reference images: image 1 = the product (laptop with the Acme Cashflow dashboard), keep the screen exactly; image 2 = the brand logo, small top right, unchanged.
-Scene: warm cream #F7F4EC backdrop, laptop large and slightly angled.
-Layout: top 65% laptop; bottom 35% solid deep navy #0F2A3D band.
-Text (render exactly, once, no other text):
-  - Caption, 3 lines, condensed extra bold uppercase, white, &quot;2 MINUTES&quot; in green #19C37D: &quot;THE CASH-FLOW TOOL AGENCIES SET UP IN 2 MINUTES&quot;
-Style: bold news-headline look, geometric condensed sans. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.
-Constraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.</pre>
-      <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/product-dashboard.png" alt=""><span>image 1: assets/product-dashboard.png</span></li><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 2: assets/logo.png</span></li></ul>
+      <pre id="p-2-V2">Use: Meta feed ad, 9:10 (1024x1136), for Acme Cashflow, news-caption format. Recreate the look of image 2 one to one with new content.
+Reference images: image 1 = the Acme Cashflow logo: print it small on the founder&#39;s t-shirt chest exactly as given (green chart mark + wordmark), nothing else on the shirt; image 2 = layout reference (the original ad): copy its layout, typography, spacing, text sizes, colors and lighting only; replace all text with the text below; keep the person&#39;s position, pose and framing but show a completely different person (described below); do not copy the face, hair, beard, clothing or logos of the person in image 2.
+Scene: bright studio light on a light grey backdrop like the original; a black fade #000000 over the bottom 35% for the caption.
+Subject 1 (left 60%): a hardcover ebook standing upright, slightly angled, same size and position as the book in image 2. Cover: deep blue-violet #1F1B4D with the title in white and violet #7B5CFF, big number first; the lower half of the cover shows a modern office building with the sign &quot;ACME CASHFLOW&quot;; the spine repeats the title exactly: &quot;7 CASH-FLOW FORECAST TEMPLATES&quot; (FORECAST is spelled F-O-R-E-C-A-S-T).
+Subject 2 (right 40%): the Acme Cashflow founder: a woman in her late 30s with shoulder-length dark brown hair, a navy overshirt over a plain white t-shirt with the logo from image 1, warm confident expression, standing waist-up next to the book, arms relaxed, looking at the camera. Realistic photo, natural skin texture.
+Text (render exactly, once each, no other text):
+  - Book cover title, 3 lines, extra bold: &quot;7 CASH-FLOW FORECAST TEMPLATES&quot;
+  - Building sign on the cover: &quot;ACME CASHFLOW&quot;
+  - Caption lines 1-3, bottom, condensed extra bold uppercase, white, centered: &quot;THE FREE PLAYBOOK AGENCIES USE TO SEE THEIR CASH 90 DAYS AHEAD&quot;
+  - Caption line 4, smaller, condensed extra bold uppercase, white: &quot;BUILT BY A FORMER 40-PERSON AGENCY OWNER&quot;
+Style: bold news-headline look, high contrast, realistic product and portrait photography.
+Constraints: no other logos, no watermark, no misspellings.</pre>
+      <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 1: assets/logo.png</span></li><li><img src="https://pub-9386975130c84779921f8ea9548c431c.r2.dev/ad-thumbnails/6ac5c88f8dc305.86960603_1791346831.jpg" alt=""><span>image 2: original ad — layout reference only</span></li></ul>
       
     </div>
     
   </article><article class="variant">
-    <header><b>V3</b><span class="var">same hook, new format (9:16 Reels video)</span><span class="lint pass">✓ lint passed</span></header>
-    <div class="canvas mock" style="aspect-ratio:1008 / 1792;background:#F7F4EC;color:#111827">
-    <img class="mlogo" src="../../../brand-kits/acme-cashflow/assets/logo.png" alt="">
-    <div class="mtext">
-      <div class="mh" style="font-family:&#39;Inter&#39;, system-ui, sans-serif">1,200 AGENCIES NOW SEE THEIR CASH 90 DAYS AHEAD</div>
-      
-    </div>
-    <img class="mprod" src="../../../brand-kits/acme-cashflow/assets/product-dashboard.png" alt="">
-    <div class="mfoot"><span class="pill" style="background:#0F2A3D;color:#FFFFFF">Learn more</span></div>
-    <span class="tag">Brand mock · not generated</span>
+    <header><b>V3</b><span class="var">brand look, same copy</span><span class="lint pass">✓ lint passed</span></header>
+    <div class="fid"><span>Visual <b>brand</b></span><span>Copy <b>1:1</b></span><span>similarity <b>0%</b></span></div>
+    <div class="canvas faithful" style="aspect-ratio:1024 / 1136;background:linear-gradient(180deg, #F7F4EC, #0F2A3D);color:#FFFFFF;text-align:center;font-family:Poppins, Inter, system-ui, sans-serif">
+    <img class="flogo" src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><div class="fbody"><img class="fprod" src="../../../brand-kits/acme-cashflow/assets/product-dashboard.png" alt="" style=""><div class="fb" style="font-weight:900;font-size:calc(5.77cqw);line-height:1.02;text-transform:uppercase;">ACME CASHFLOW LAUNCHED A FREE 20-MINUTE CASH-FLOW AUDIT</div><div class="fb" style="font-weight:900;font-size:calc(4.29cqw);line-height:1.32;text-transform:uppercase;color:#19C37D;">1,200 AGENCIES ALREADY USE THE TOOL</div></div>
+    <span class="tag">Mock · not generated</span>
   </div>
     <div class="copyblock">
-      <div><label>Headline</label><p class="hl">See your cash 90 days ahead</p></div>
+      <div><label>Headline</label><p class="hl">Free 20-minute cash-flow audit</p></div>
       <div><label>Primary text</label><p class="pt">Agency owners: see the next 90 days of cash before payroll week. Book a free 20-minute cash-flow audit.</p></div>
-      <div class="meta"><span>9:16 · 1008x1792</span><span>gpt-image-2.6-flare</span></div>
+      <div class="meta"><span>9:10 · 1024x1136</span><span>gpt-image-2.6-flare</span></div>
     </div>
     <div class="prompt">
       <div class="phead"><label>Prompt</label><button class="copy" data-target="p-2-V3">Copy prompt</button></div>
-      <pre id="p-2-V3">Use: start frame for a 9:16 Reels ad for Acme Cashflow, news-style caption.
-Reference images: image 1 = the product (laptop with the Acme Cashflow dashboard), keep the screen exactly; image 2 = the brand logo, small top center, unchanged.
-Scene: warm cream #F7F4EC backdrop, the laptop centered in the middle 50%, soft daylight.
-Layout: keep the top 14% and bottom 20% free of text (Reels UI); caption band in deep navy #0F2A3D from 60% to 78% of the height.
-Text (render exactly, once, no other text):
-  - Caption, condensed extra bold uppercase, white, &quot;1,200 AGENCIES&quot; in green #19C37D: &quot;1,200 AGENCIES NOW SEE THEIR CASH 90 DAYS AHEAD&quot;
-Style: bold news-headline look. Brand palette: primary #0F2A3D (deep navy), accent #19C37D (green), background #F7F4EC (warm cream), text #111827.
-Constraints: no other logos, no watermark, no text other than listed, no misspellings, no people, no fake UI buttons.</pre>
+      <pre id="p-2-V3">Use: Meta feed ad, 9:10 (1024x1136), for Acme Cashflow, news-caption format in the Acme brand look.
+Reference images: image 1 = the product (laptop with the Acme Cashflow dashboard): keep the screen exactly; image 2 = the brand logo, small, top right, unchanged.
+Scene: warm cream #F7F4EC studio backdrop, the laptop from image 1 large and slightly angled, soft daylight; a solid deep navy #0F2A3D band at the bottom for the caption.
+Layout: top 65% the laptop; bottom 35% the navy caption band.
+Text (render exactly, once each, no other text):
+  - Caption lines 1-3, condensed extra bold uppercase, white, centered: &quot;ACME CASHFLOW LAUNCHED A FREE 20-MINUTE CASH-FLOW AUDIT&quot;
+  - Caption line 4, smaller, condensed extra bold uppercase, green #19C37D: &quot;1,200 AGENCIES ALREADY USE THE TOOL&quot;
+Style: bold news-headline look.
+Constraints: no people, no other logos, no watermark, no misspellings, dashboard numbers unchanged.</pre>
       <ul class="refs"><li><img src="../../../brand-kits/acme-cashflow/assets/product-dashboard.png" alt=""><span>image 1: assets/product-dashboard.png</span></li><li><img src="../../../brand-kits/acme-cashflow/assets/logo.png" alt=""><span>image 2: assets/logo.png</span></li></ul>
       <details class="vp"><summary>Video prompt</summary><pre id="p-2-V3-v">Format: 9:16 vertical, 12s, clean product motion, no people.
 Reference: image 1 = product (keep the dashboard exactly), image 2 = start frame (the approved V3 still).
-Beat 1 (0-2s) HOOK: start frame, slow push-in on the laptop; the caption band slides up. On-screen text (added in the edit): &quot;1,200 AGENCIES NOW SEE THEIR CASH 90 DAYS AHEAD&quot;.
-Beat 2 (2-6s) PROOF: macro shot along the green forecast line on the screen, camera glides left to right. On-screen text: &quot;Your cash, 90 days ahead&quot;.
-Beat 3 (6-9s) EASE: cut to the dashboard header, gentle parallax. On-screen text: &quot;QuickBooks or Xero, connected in 2 minutes&quot;.
-Beat 4 (9-12s) CTA: pull back to the full laptop on cream #F7F4EC, Acme logo appears top center. On-screen text: &quot;Free 20-minute cash-flow audit&quot;.
-Look: warm cream #F7F4EC, navy #0F2A3D, one green accent #19C37D, soft daylight, calm. Audio: light, confident instrumental, no voice.
+Beat 1 (0-2s) HOOK: start frame, slow push-in on the laptop; the navy caption band slides up. On-screen text (added in the edit): &quot;ACME CASHFLOW LAUNCHED A FREE 20-MINUTE CASH-FLOW AUDIT&quot;.
+Beat 2 (2-6s) PROOF: macro shot along the green forecast line, camera glides left to right. On-screen text: &quot;Your cash, 90 days ahead&quot;.
+Beat 3 (6-9s) EASE: dashboard header, gentle parallax. On-screen text: &quot;QuickBooks or Xero, connected in 2 minutes&quot;.
+Beat 4 (9-12s) CTA: pull back to the full laptop on cream #F7F4EC, Acme logo top center. On-screen text: &quot;Free 20-minute cash-flow audit&quot;.
+Look: warm cream #F7F4EC, navy #0F2A3D, one green accent #19C37D. Audio: light, confident instrumental, no voice.
 Constraints: no people, no logos except the brand logo, dashboard numbers unchanged, text added in the edit.</pre><button class="copy" data-target="p-2-V3-v">Copy video prompt</button></details>
     </div>
     
   </article></div>
   </section>
-  <footer><span>Data: AdSpendSpy — estimated spend, cumulative EUR estimate. Originals are shown for analysis only.</span><span>Generated 2026-12-11 19:29 UTC</span></footer>
+  <footer><span>Data: AdSpendSpy — estimated spend, cumulative EUR estimate. Originals are shown for analysis only.</span><span>Generated 2026-12-11 20:27 UTC</span></footer>
 </main>
 <script>
 document.querySelectorAll('button.copy').forEach(function (b) {

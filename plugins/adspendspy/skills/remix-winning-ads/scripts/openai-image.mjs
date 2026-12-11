@@ -3,8 +3,10 @@
 // user's own OPENAI_API_KEY. Without --yes it only prints the plan (dry run).
 // Usage: node openai-image.mjs --pack remix-pack.json [--kit brand-kit.json] [--remix 0|all]
 //        [--variant V1|all] [--max 3] [--model gpt-image-2.6-flare] [--quality high] [--yes] [--force]
-// Only kit files are sent as reference images. Variants with lint errors (lint-report.json next to
-// the pack) are skipped unless --force. Results go to <pack dir>/out/ and into variants[].outputs.
+// Reference images are kit files, plus the original ad as the LAST image when a visual-clone variant
+// sets prompt.layout_reference "original" (downloaded from AdSpendSpy's R2 copy into <pack dir>/refs/).
+// Variants with lint errors (lint-report.json next to the pack) are skipped unless --force.
+// Results go to <pack dir>/out/ and into variants[].outputs.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { kitAsset, parseArgs, readJson, resolveKitPath } from './lib.mjs';
@@ -45,6 +47,14 @@ const jobs = [];
       }
       return full;
     });
+    if (variant.prompt?.layout_reference === 'original') {
+      const url = String(remix.original?.image_url ?? '');
+      if (!/^https:\/\/[a-z0-9-]+\.r2\.dev\/[^\s]+$/i.test(url)) {
+        console.error(`remix ${r} ${variant.id}: layout_reference needs the original's AdSpendSpy image URL (https://….r2.dev/…)`);
+        process.exit(2);
+      }
+      refs.push({ url, id: remix.original.internal_ad_id });
+    }
     if (!String(variant.prompt?.text ?? '').trim()) {
       console.error(`remix ${r} ${variant.id}: prompt.text is empty`);
       process.exit(2);
@@ -60,7 +70,7 @@ if (jobs.length === 0) {
 const model = typeof args.model === 'string' ? args.model : null;
 console.log(`Plan: ${jobs.length} image(s), billed to your OpenAI key.`);
 for (const { r, variant, refs } of jobs) {
-  console.log(`  remix ${r} ${variant.id}: ${model ?? variant.prompt?.model ?? 'gpt-image-2.6-flare'}, ${variant.size ?? '1024x1280'}, quality ${args.quality ?? variant.prompt?.quality ?? 'high'}, ${refs.length} reference image(s): ${refs.map((f) => basename(f)).join(', ') || 'none'}, prompt ${String(variant.prompt.text).length} chars`);
+  console.log(`  remix ${r} ${variant.id}: ${model ?? variant.prompt?.model ?? 'gpt-image-2.6-flare'}, ${variant.size ?? '1024x1280'}, quality ${args.quality ?? variant.prompt?.quality ?? 'high'}, ${refs.length} reference image(s): ${refs.map((f) => (typeof f === 'string' ? basename(f) : `original ad ${f.id} (layout reference)`)).join(', ') || 'none'}, prompt ${String(variant.prompt.text).length} chars`);
 }
 if (jobs.length > max) {
   console.error(`${jobs.length} images exceed --max ${max}. Narrow --remix/--variant or raise --max after the user agreed.`);
@@ -74,6 +84,27 @@ const key = process.env.OPENAI_API_KEY;
 if (!key) {
   console.error('OPENAI_API_KEY is not set.');
   process.exit(2);
+}
+
+// Layout references: the original ad's permanent AdSpendSpy copy, fetched once per run.
+for (const job of jobs) {
+  for (let i = 0; i < job.refs.length; i++) {
+    const ref = job.refs[i];
+    if (typeof ref === 'string') continue;
+    const refDir = join(dirname(packPath), 'refs');
+    mkdirSync(refDir, { recursive: true });
+    const ext = (ref.url.match(/\.(png|jpe?g|webp)(?:$|\?)/i)?.[1] ?? 'jpg').toLowerCase();
+    const file = join(refDir, `original-${ref.id}.${ext}`);
+    if (!existsSync(file)) {
+      const response = await fetch(ref.url);
+      if (!response.ok) {
+        console.error(`Could not load the layout reference ${ref.url}: HTTP ${response.status}`);
+        process.exit(1);
+      }
+      writeFileSync(file, Buffer.from(await response.arrayBuffer()));
+    }
+    job.refs[i] = file;
+  }
 }
 
 const outDir = join(dirname(packPath), 'out');

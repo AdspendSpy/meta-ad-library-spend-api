@@ -5,7 +5,7 @@
 // Usage: node remix-board.mjs <remix-pack.json> [--kit brand-kit.json] [--lint lint-report.json] [--out remix-board.html]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
-import { kitAsset, parseArgs, readJson, resolveKitPath } from './lib.mjs';
+import { blockText, fidelityOf, kitAsset, parseArgs, readJson, resolveKitPath } from './lib.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 if (args._.length !== 1) {
@@ -82,6 +82,7 @@ function canvas(v) {
   const out = (v.outputs || []).map((o) => packFile(o.path) ?? (urlOk(o.url) ? o.url : null)).find(Boolean);
   if (out) return `<div class="canvas gen" style="aspect-ratio:${sizeRatio(v)}"><img src="${esc(out)}" alt="Generated ${esc(v.id)}" loading="lazy"><span class="tag">Generated</span></div>`;
   const lines = Array.isArray(v.on_image_text) ? v.on_image_text : v.on_image_text ? [v.on_image_text] : [];
+  if (v.canvas && typeof v.canvas === 'object') return faithfulCanvas(v, lines);
   // The mock shows a product only when the prompt sends one of the kit's product photos.
   const productPhotos = new Set((kit.products || []).flatMap((p) => p?.photos || []));
   const productRef = (v.prompt?.reference_images || []).find((p) => productPhotos.has(p));
@@ -105,9 +106,51 @@ function canvas(v) {
   </div>`;
 }
 
+// A faithful mock: the variant's own canvas (background, text color, alignment, weights, sizes), so a
+// 1:1 remix can be compared with the original at a glance. Sizes scale with the card (container units).
+function faithfulCanvas(v, lines) {
+  const cv = v.canvas;
+  const hex = (h, f) => (/^#[0-9a-f]{6}$/i.test(String(h ?? '')) ? h : f);
+  const bg = hex(cv.background, '#FFFFFF');
+  const fg = hex(cv.text_color, '#111111');
+  const align = ['left', 'center', 'right'].includes(cv.align) ? cv.align : 'center';
+  const scale = { s: 0.85, m: 1, l: 1.3, xl: 1.75, xxl: 2.4 };
+  const font = String(cv.font ?? "Poppins, Inter, system-ui, sans-serif").replace(/[<>"]/g, '');
+  const productPhotos = new Set((kit.products || []).flatMap((p) => p?.photos || []));
+  const productRef = (v.prompt?.reference_images || []).find((p) => productPhotos.has(p));
+  const productSrc = productRef ? kitFile(productRef) : null;
+  let productShown = false;
+  const blocks = lines.map((b) => {
+    const block = typeof b === 'string' ? { text: b } : b;
+    if (block.spacer) return '<div class="fspace"></div>';
+    if (block.product) {
+      productShown = Boolean(productSrc);
+      return productSrc ? `<img class="fprod" src="${esc(productSrc)}" alt="" style="${block.align === 'left' ? 'object-position:left center;' : block.align === 'right' ? 'object-position:right center;' : ''}">` : '';
+    }
+    const selfAlign = ['left', 'center', 'right'].includes(block.align) ? `text-align:${block.align};` : '';
+    const weight = block.weight === 'bold' ? 700 : block.weight === 'black' ? 900 : 400;
+    const size = scale[block.size] ?? 1;
+    const color = hex(block.color, null);
+    if (block.mock_only) return `<div class="fb fmock" style="${selfAlign}">${esc(blockText(block))}</div>`;
+    return `<div class="fb" style="${selfAlign}font-weight:${weight};font-size:calc(${(3.3 * size).toFixed(2)}cqw);line-height:${size >= 1.75 ? 1.02 : 1.32};${block.uppercase ? 'text-transform:uppercase;' : ''}${color ? `color:${color};` : ''}${block.box ? `background:${hex(block.box, '#FFFFFF')};padding:2.5cqw 3cqw;border-radius:2cqw;` : ''}">${withPlaceholders(blockText(block))}</div>`;
+  }).join('');
+  const button = cv.button && v.cta ? `<div class="fbtn" style="justify-content:${align === 'center' ? 'center' : align === 'right' ? 'flex-end' : 'flex-start'}"><span class="pill" style="background:${esc(hex(cv.button_color, C.primary))};color:${onColor(hex(cv.button_color, C.primary))}">${withPlaceholders(v.cta)}</span></div>` : '';
+  const logo = cv.logo && logoImg ? `<img class="flogo" src="${esc(logoImg)}" alt=""${lum(hex(cv.background, '#FFFFFF')) < 0.3 ? ' style="background:#fff;border-radius:1.5cqw;padding:1cqw 2cqw"' : ''}>` : '';
+  const product = cv.product && !productShown && productSrc ? `<img class="fprod" src="${esc(productSrc)}" alt="">` : '';
+  return `<div class="canvas faithful" style="aspect-ratio:${sizeRatio(v)};background:${esc(cv.gradient ? `linear-gradient(180deg, ${hex(cv.background, '#000000')}, ${hex(cv.gradient, '#000000')})` : bg)};color:${esc(fg)};text-align:${align};font-family:${esc(font)}">
+    ${logo}<div class="fbody">${blocks}</div>${product}${button}
+    <span class="tag">Mock · not generated</span>
+  </div>`;
+}
+
 function variantCard(v, r) {
   const l = lintFor(r, v.id);
-  const refs = (v.prompt?.reference_images || []).map((p, i) => {
+  const fid = fidelityOf(pack, v);
+  const refs = [...(v.prompt?.reference_images || []), ...(v.prompt?.layout_reference === 'original' ? ['@original'] : [])].map((p, i) => {
+    if (p === '@original') {
+      const src = urlOk(pack.remixes?.[r]?.original?.image_url) ? pack.remixes[r].original.image_url : null;
+      return `<li>${src ? `<img src="${esc(src)}" alt="">` : '<span class="noimg">?</span>'}<span>image ${i + 1}: original ad — layout reference only</span></li>`;
+    }
     const src = kitFile(p);
     return `<li>${src ? `<img src="${esc(src)}" alt="">` : '<span class="noimg">?</span>'}<span>image ${i + 1}: ${esc(p)}</span></li>`;
   }).join('');
@@ -116,6 +159,7 @@ function variantCard(v, r) {
   const video = v.video_prompt ? `<details class="vp"><summary>Video prompt</summary><pre id="${pid}-v">${withPlaceholders(typeof v.video_prompt === 'string' ? v.video_prompt : v.video_prompt.text)}</pre><button class="copy" data-target="${pid}-v">Copy video prompt</button></details>` : '';
   return `<article class="variant">
     <header><b>${esc(v.id)}</b><span class="var">${esc(v.variable)}</span>${lintBadge(l)}</header>
+    <div class="fid"><span>Visual <b>${fid.visual === 'clone' ? '1:1' : 'brand'}</b></span><span>Copy <b>${fid.copy === 'clone' ? '1:1' : 'adapted'}</b></span>${typeof l?.copy_similarity === 'number' ? `<span>similarity <b>${l.copy_similarity}%</b></span>` : ''}</div>
     ${canvas(v)}
     <div class="copyblock">
       ${v.headline ? `<div><label>Headline</label><p class="hl">${withPlaceholders(v.headline)}</p></div>` : ''}
@@ -240,6 +284,8 @@ table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{t
 .variant header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.variant header b{background:#14171F;color:#fff;border-radius:8px;padding:2px 8px;font-size:13px}.var{font-size:13px;color:#3B4456;flex:1}
 .lint{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}.lint.pass{background:#DDF5E6;color:#0B6B33}.lint.warn{background:#FFF1D6;color:#8A5300}.lint.fail{background:#FDE7E7;color:#A61B1B}.lint.none{background:#ECEEF2;color:#5B6475}
 .canvas{position:relative;border-radius:12px;overflow:hidden;border:1px solid #E3E6EC;width:100%}.canvas.gen img{width:100%;height:100%;object-fit:cover;display:block}
+.faithful{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;padding:9% 9%;gap:5cqw;line-height:1.32}.faithful .fbody{display:flex;flex-direction:column;gap:4.2cqw;flex:1;min-height:0;justify-content:center}.fspace{flex:1}.fmock{font-size:2.8cqw;font-style:italic;opacity:.75;border:1px dashed currentColor;border-radius:1.5cqw;padding:2cqw 3cqw}.faithful .tag{top:10px;left:auto;right:10px;background:#0E1424B3;color:#fff}.flogo{height:7cqw;object-fit:contain;align-self:center}.fprod{width:100%;min-height:0;flex:1;object-fit:contain}.fbtn{display:flex}.faithful .pill{font-size:3.4cqw;padding:2cqw 4cqw}
+.fid{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:#5B6475}.fid span{background:#F1F3F6;border-radius:8px;padding:2px 8px}.fid b{color:#14171F}
 .mock{display:flex;flex-direction:column;padding:7% 7% 6%;gap:4%}.mock .tag{top:10px;left:auto;right:10px;background:#0E1424B3;color:#fff}.mspacer{flex:1}
 .mlogo{height:7%;max-width:40%;object-fit:contain;align-self:flex-start}.mbrand{font-weight:800;font-size:13px;letter-spacing:.02em}
 .mtext{display:flex;flex-direction:column;gap:8px}.mh{font-weight:800;font-size:clamp(16px,1.9vw,26px);line-height:1.1;letter-spacing:-.01em}.mp{font-size:13px;line-height:1.35;opacity:.92}

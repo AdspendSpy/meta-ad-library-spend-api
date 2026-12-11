@@ -7,7 +7,7 @@ A complete run of the `remix-winning-ads` skill against the public AdSpendSpy de
 |---|---|
 | `brand-kits/acme-cashflow/brand-kit.json` + `assets/` | The brand kit (adspendspy.brand-kit/v1); one folder per brand |
 | `remixes/acme-cashflow/2026-12-11-alex-hormozi/evidence.json` | Raw `get_winning_creatives` result (format `image`) |
-| `…/remix-pack.json` | 3 winning ads → Creative DNA, why it works, transfer map, 3 variants each with gpt-image-2.6 prompts; one variant adds a 9:16 video prompt |
+| `…/remix-pack.json` | 3 winning ads → Creative DNA (incl. transcription, copy frames, audience temperature), why it works, transfer map, 3 variants each: V1 1:1 look + 1:1 copy, V2 new hook, V3 brand look or new format; gpt-image-2.6 prompts with the original as layout reference; one 9:16 video prompt |
 | `…/lint-report.json` | `prompt-lint.mjs`: 0 errors |
 | `…/remix-board.html` | The board: open it in a browser |
 

@@ -6,6 +6,10 @@ Deconstruct before you remix. The DNA card describes the mechanism, not the cont
 
 | Field | What to write | Values |
 |---|---|---|
+| `design` | Is there a design system, or is it a plain card? | `plain` (dark text on white, no visual design: keeps neutral colors in every remix), `designed` |
+| `audience_temperature` | Who the ad is written for, with `temperature_reason` (label it inferred: the Ad Library has no targeting data) | `cold`, `warm`, `retargeting` — signs of warm/retargeting: names people or programs without introducing them, refers to a previous step, sells a closing window or a reminder |
+| `elements` | Every visible element with its type and position | `[{element:"ebook cover with a big title", type:"book", position:"left 60%"}, {element:"founder next to the book", type:"person", position:"right 40%"}]` — in visual 1:1 each keeps its type |
+| `copy_frames` | Each original sentence as a frame with `{slots}` for every specific | `"For the next {N} days, you can put your biggest {problem} in front of {expert}. Then the door shuts."` |
 | `angle` | The core reason to care, in one line | e.g. scarcity of access, enemy, identity, transformation, curiosity, social proof, price anchor |
 | `hook_pattern` | How the first line or frame stops the scroll | `announcement`, `callout` ("If you're a $1M+ owner…"), `question`, `bold claim`, `contrarian`, `stat`, `pattern interrupt`, `confession`, `us vs them`, `listicle`, `POV`, `demo` |
 | `awareness_stage` | Schwartz stage of the reader the ad is written for | `unaware`, `problem`, `solution`, `product`, `most_aware` |
@@ -20,7 +24,7 @@ Deconstruct before you remix. The DNA card describes the mechanism, not the cont
 | `cta` | Button and the action in the copy | "Learn more" + "book a call" |
 | `beats` (video) | One row per beat | `[{t:"0-2s", shot:"close-up", on_screen:"…", voice:"…", purpose:"hook"}]` |
 
-Text of the original goes into the card only as structure: word counts, line counts, the hook pattern. Quote at most a short fragment when you need to point at something, and never move it into a variant.
+Transcribe the original's on-image text exactly (`original.on_image_text`, one entry per block, reading order). The frames come from it; the variants swap every slot with the kit's specifics. Plain cards: note that size and weight are the whole design (often one size, bold only for the first and last paragraph) and keep that exactly.
 
 ## Why it works: evidence first
 
@@ -48,8 +52,9 @@ Example (Alex Hormozi, demo data):
 
 | Keep (structure) | Replace (from the kit) | Drop |
 |---|---|---|
-| angle, hook pattern, awareness stage | product, offer, price, CTA target | the advertiser's name, logo, people, trademarks |
-| layout grid and zone sizes | colors (HEX), fonts | their numbers, testimonials, awards |
-| text hierarchy and word counts | proof (only kit proof) | their exact sentences (no 8-word run) |
-| pacing and beat lengths (video) | people (kit `people` rule) | their product shots and backgrounds |
+| angle, hook pattern, awareness stage, audience temperature | product, offer, price, deadline, CTA target | the advertiser's name, logo, people, trademarks |
+| layout grid, zone sizes, aspect | colors (HEX) and fonts — only in `visual: brand`, never on a plain card | their numbers, testimonials, awards |
+| 1:1 copy: the sentence frames; adapted: hierarchy and word counts | proof (only kit proof) | their sentences with specifics; in adapted copy any 8-word run |
+| pacing and beat lengths (video) | people: a different person in the same place and pose (kit `people` rule; if the kit allows none, ask) | their product shots, backgrounds and the person's face |
+| element types in visual 1:1 (book, person, sign, screen…) | each element's content with the brand's own of the same type (its ebook, its founder, its sign) | — |
 | proof device type | voice (kit adjectives and sample) | anything that would make a viewer think it is their ad |
